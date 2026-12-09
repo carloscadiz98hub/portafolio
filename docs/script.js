@@ -4,8 +4,15 @@ const projects = {
     title: 'Aula Viva.',
     description: 'Plataforma de gestión de reservas universitarias desarrollada como mi proyecto de título.',
     listTitle: 'Funcionalidades',
-    features: ['Autenticación mediante JWT.', 'Gestión de reservas universitarias.', 'Integraciones con servicios de Google.'],
-    technologies: ['React', 'TypeScript', 'Node.js', 'Express', 'PostgreSQL', 'Prisma']
+    features: ['Catálogo de salas con filtros, galería de fotos y recorrido 360°.', 'Agenda de disponibilidad por bloque horario y gestión de reservas.', 'Panel de secretaría con calendario, solicitudes, normas y reportes.', 'Diseño adaptado a computador y celular.', 'Autenticación mediante JWT e integraciones con servicios de Google.'],
+    technologies: ['React', 'TypeScript', 'Node.js', 'Express', 'PostgreSQL', 'Prisma'],
+    gallery: [
+      {src: 'img/aulaviva/portada.webp', caption: 'Sistema de reservas del Departamento de Artes, Cultura y Comunicación · Universidad del Bío-Bío', alt: 'Logo de Aula Viva junto a dos pantallas en celular', wide: true},
+      {src: 'img/aulaviva/app-movil.webp', caption: 'Versión móvil · inicio de sesión, catálogo de salas y disponibilidad', alt: 'Tres pantallas de Aula Viva en celular', wide: true},
+      {src: 'img/aulaviva/salas.webp', caption: 'Catálogo de salas con filtros por aforo y tipo · detalle con galería de fotos', alt: 'Catálogo de salas de Aula Viva y detalle de la Sala de Ensayo y Grabación', wide: true},
+      {src: 'img/aulaviva/vista-360-agenda.webp', caption: 'Recorrido 360° de cada sala · agenda de bloques disponibles', alt: 'Vista 360 de una sala y agenda de disponibilidad en Aula Viva', wide: true},
+      {src: 'img/aulaviva/calendario-secretaria.webp', caption: 'Panel de secretaría · calendario semanal, solicitudes, normas y reportes', alt: 'Calendario semanal del panel de secretaría de Aula Viva', wide: true}
+    ]
   },
   caserit: {
     label: 'PLATAFORMA WEB Y MÓVIL',

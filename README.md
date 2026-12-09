@@ -19,6 +19,6 @@ Desde esta carpeta: `python -m http.server 4173 --directory docs`. Abrir `http:/
 
 El sitio se publica con GitHub Pages desde la carpeta `docs` de la rama `main`: cada push actualiza la página en uno o dos minutos.
 
-Los gráficos de proyectos representan su arquitectura; no son capturas del producto. Los datos y tecnologías provienen de la información proporcionada por Carlos. No se incluyen métricas ni enlaces de demostración inventados. CaseritApp incluye capturas reales de la versión web en `docs/img/caseritapp/` (WebP optimizado).
+Las tarjetas de proyectos muestran capturas reales de cada producto. Los datos y tecnologías provienen de la información proporcionada por Carlos. No se incluyen métricas ni enlaces de demostración inventados. Las imágenes están en `docs/img/aulaviva/` y `docs/img/caseritapp/` (WebP optimizado).
 
 La página utiliza Inter y JetBrains Mono mediante Google Fonts, con fuentes de respaldo locales. Respeta la preferencia de movimiento reducido. Los detalles de proyectos usan un diálogo nativo con cierre mediante Escape y retorno del foco.
