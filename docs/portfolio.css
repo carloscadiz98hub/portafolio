@@ -273,3 +273,13 @@ dialog:has(.dialog-gallery:not([hidden])) { width: min(780px, calc(100% - 32px))
 @media (prefers-reduced-motion: reduce) {
   .shot-front, .project:hover .shot-front { transition: none; transform: none; }
 }
+
+/* Video de presentación */
+.play-button { position: absolute; left: 50%; bottom: 66px; transform: translateX(-50%); z-index: 2; display: inline-flex; align-items: center; gap: 10px; padding: 10px 16px 10px 10px; border: 1px solid #5e713b; border-radius: 999px; background: #10130dE6; backdrop-filter: blur(8px); color: var(--text); font-size: .8125rem; font-weight: 550; white-space: nowrap; box-shadow: 0 12px 30px #0008; transition: border-color .2s, background .2s, transform .2s; }
+.play-button > .mono { color: var(--muted); font-size: .6875rem; }
+.play-icon { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--lime); }
+.play-icon::before { content: ''; margin-left: 3px; border-style: solid; border-width: 6px 0 6px 10px; border-color: transparent transparent transparent #132000; }
+.play-button:hover { border-color: var(--lime); background: #171c12; transform: translateX(-50%) translateY(-2px); }
+.dialog-gallery video { display: block; width: 100%; aspect-ratio: 16 / 9; border: 1px solid #353b2c; border-radius: 10px; background: #0f110d; }
+@media (max-width: 760px) { .play-button { bottom: 58px; font-size: .75rem; } }
+@media (prefers-reduced-motion: reduce) { .play-button:hover { transform: translateX(-50%); } }

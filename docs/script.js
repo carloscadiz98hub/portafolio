@@ -7,6 +7,7 @@ const projects = {
     features: ['Catálogo de salas con filtros, galería de fotos y recorrido 360°.', 'Agenda de disponibilidad por bloque horario y gestión de reservas.', 'Panel de secretaría con calendario, solicitudes, normas y reportes.', 'Diseño adaptado a computador y celular.', 'Autenticación mediante JWT e integraciones con servicios de Google.'],
     technologies: ['React', 'TypeScript', 'Node.js', 'Express', 'PostgreSQL', 'Prisma'],
     gallery: [
+      {video: 'video/aulaviva-presentacion.mp4', poster: 'video/aulaviva-poster.webp', caption: 'Video de presentación · 2:23', alt: 'Video de presentación de Aula Viva', wide: true},
       {src: 'img/aulaviva/portada.webp', caption: 'Sistema de reservas del Departamento de Artes, Cultura y Comunicación · Universidad del Bío-Bío', alt: 'Logo de Aula Viva junto a dos pantallas en celular', wide: true},
       {src: 'img/aulaviva/app-movil.webp', caption: 'Versión móvil · inicio de sesión, catálogo de salas y disponibilidad', alt: 'Tres pantallas de Aula Viva en celular', wide: true},
       {src: 'img/aulaviva/salas.webp', caption: 'Catálogo de salas con filtros por aforo y tipo · detalle con galería de fotos', alt: 'Catálogo de salas de Aula Viva y detalle de la Sala de Ensayo y Grabación', wide: true},
@@ -59,17 +60,29 @@ document.querySelectorAll('[data-project]').forEach(button => {
     gallery.replaceChildren(...shots.map(shot => {
       const figure = document.createElement('figure');
       if (shot.wide) figure.className = 'wide';
-      const image = document.createElement('img');
-      Object.assign(image, {src: shot.src, alt: shot.alt, loading: 'lazy', decoding: 'async'});
+      let media;
+      if (shot.video) {
+        media = document.createElement('video');
+        Object.assign(media, {src: shot.video, poster: shot.poster, controls: true, preload: 'none', playsInline: true});
+        media.setAttribute('aria-label', shot.alt);
+      } else {
+        media = document.createElement('img');
+        Object.assign(media, {src: shot.src, alt: shot.alt, loading: 'lazy', decoding: 'async'});
+      }
       const caption = document.createElement('figcaption');
       caption.className = 'mono';
       caption.textContent = shot.caption;
-      figure.append(image, caption);
+      figure.append(media, caption);
       return figure;
     }));
     dialog.querySelector('a.button').href = `mailto:carloscadiz2805@gmail.com?subject=${encodeURIComponent('Conversemos sobre ' + project.title.slice(0, -1))}`;
     document.body.classList.add('dialog-open');
     dialog.showModal();
+    const video = gallery.querySelector('video');
+    if (button.hasAttribute('data-play') && video) {
+      video.scrollIntoView({block: 'center'});
+      video.play().catch(() => {});
+    }
   });
 });
 document.querySelector('.dialog-close').addEventListener('click', () => dialog.close());
@@ -79,6 +92,7 @@ dialog.addEventListener('click', event => {
   if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
 });
 dialog.addEventListener('close', () => {
+  dialog.querySelectorAll('video').forEach(video => video.pause());
   document.body.classList.remove('dialog-open');
   projectTrigger?.focus({preventScroll: true});
 });
