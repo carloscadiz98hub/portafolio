@@ -289,4 +289,4 @@ dialog:has(.dialog-gallery:not([hidden])) { width: min(780px, calc(100% - 32px))
 @media (max-width: 760px) { .experience-content h3 > .experience-kind { display: block; margin-top: 2px; font-size: .6em; } .kind-sep { display: none; } }
 
 /* Separar el botón de contacto de las tecnologías en el detalle del proyecto */
-.dialog-inner > .button { margin-top: 34px; }
+.dialog-inner > .button { margin-top: 64px; }
