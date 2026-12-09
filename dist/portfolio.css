@@ -1,0 +1,188 @@
+/* A portfolio in distinct scenes: introduction, selected work, profile, contact. */
+:root { scroll-padding-top: 120px; }
+body { overflow-x: clip; }
+.shell { max-width: 1360px; padding-inline: 54px; }
+.header {
+  position: sticky; top: 16px; z-index: 40; height: 70px;
+  margin-top: 20px; padding: 0 22px; border: 1px solid #2b2b2b;
+  border-radius: 16px; background: #0a0a0aeb; backdrop-filter: blur(18px);
+}
+nav a[aria-current="location"] { color: var(--lime); }
+.hero-grid { min-height: min(780px, calc(100svh - 105px)); grid-template-columns: 1.45fr 1fr; align-items: center; gap: 54px; padding: 64px 0 60px; }
+.hero-card { background: transparent; border: 0; border-radius: 0; padding: 0; min-height: 0; overflow: visible; }
+.hero-card:hover { box-shadow: none; }
+.hero-card .eyebrow { font-size: .75rem; letter-spacing: .07em; }
+h1 { font-size: clamp(4rem, 6.7vw, 6rem); line-height: .99; letter-spacing: -.065em; margin-top: 30px; }
+.hero-description { margin-top: 30px; max-width: 465px; }
+.hero-actions { margin: 28px 0 36px; }
+.scroll-cue { display: inline-flex; align-items: center; gap: 12px; color: var(--muted); font-size: .625rem; align-self: flex-start; padding: 8px 0; }
+.scroll-cue > span { width: 1px; height: 31px; background: linear-gradient(var(--lime), #262626); }
+.scroll-cue:hover { color: var(--lime); }
+.focus-card { min-height: 440px; padding: 32px; transform-origin: center; }
+.focus-card .code-art { min-height: 255px; }
+.focus-title { font-size: 1.6rem; }
+.focus-tags span { font-size: .75rem; }
+.discipline-band { margin: 10px 0 0; padding: 27px 0; overflow: hidden; border-block: 1px solid var(--border); }
+.discipline-track { display: flex; align-items: center; gap: 42px; width: max-content; font-size: clamp(2.5rem, 5vw, 4.5rem); font-weight: 600; letter-spacing: -.045em; line-height: 1.2; color: #8a8a8a; }
+.discipline-track > span:nth-of-type(even) { color: transparent; -webkit-text-stroke: 1px #666; }
+.discipline-track i { color: var(--lime); font-size: .58em; font-style: normal; }
+#proyectos, #sobre-mi { padding-top: 125px; }
+.section-heading { margin: 0 0 60px; align-items: end; gap: 36px; }
+.section-heading .eyebrow { font-size: .6875rem; letter-spacing: .12em; }
+.section-heading h2 { margin-top: 22px; font-size: clamp(2.5rem, 5.2vw, 4.5rem); line-height: 1.03; letter-spacing: -.055em; }
+.section-intro { max-width: 300px; padding-bottom: 5px; font-size: .9375rem; }
+.project-grid { display: flex; flex-direction: column; gap: 76px; }
+.project { display: grid; grid-template-columns: 1fr 1.1fr; padding: 0; min-height: 450px; width: calc(100% - 64px); border-radius: 24px; }
+.project.aula { align-self: flex-start; }
+.project.caserit { align-self: flex-end; grid-template-columns: 1.1fr 1fr; }
+.project-copy { padding: 38px; display: flex; flex-direction: column; min-width: 0; }
+.project-top { margin-bottom: 42px; }
+.badge { font-size: .6875rem; }
+.project h3 { font-size: clamp(2.4rem, 4vw, 3.7rem); letter-spacing: -.055em; }
+.project-copy > p { font-size: 1rem; margin-top: 20px; line-height: 1.7; }
+.project-tech { display: flex; flex-wrap: wrap; gap: 9px 15px; color: var(--muted); margin: 26px 0 38px; font-size: .75rem; }
+.project-tech > span { white-space: nowrap; }
+.project-bottom { margin-top: auto; padding-bottom: 0; gap: 12px; flex-wrap: wrap; }
+.project-bottom > .mono { font-size: .625rem; }
+.project-button { padding-left: 0; font-size: .875rem; gap: 15px; }
+.project-art { position: relative; min-width: 0; padding: 38px 30px; display: flex; flex-direction: column; justify-content: center; overflow: hidden; border-left: 1px solid #303629; background: #1c2118; }
+.project-wordmark { font-size: clamp(2.75rem, 4.5vw, 4rem); font-weight: 650; letter-spacing: -.065em; text-align: center; line-height: 1.1; color: #f0f2ec; }
+.project-wordmark span { color: var(--lime); }
+.aula-art { background: radial-gradient(ellipse at 50% 40%, #2b3420, #1b2017 72%); }
+.architecture { margin: 34px 0 0; padding: 19px 16px 0; min-height: 200px; box-shadow: 0 16px 35px #0003; }
+.architecture-flow { flex-direction: row; gap: 0; padding: 25px 0; }
+.arch-node { flex-direction: column; flex: 1; gap: 9px; width: auto; }
+.arch-node svg { width: 24px; height: 24px; }
+.arch-node strong { font-size: .8125rem; }
+.arch-node > span { font-size: .6875rem; }
+.connector { width: 13px; height: 1px; margin: 0 3px 32px; }
+.connector:after { top: -1px; left: 50%; }
+.diagram-label { text-align: left; font-size: .5625rem; }
+.diagram-footer { flex-direction: row; font-size: .5625rem; }
+.caserit .project-copy { grid-column: 2; grid-row: 1; }
+.caserit-art { grid-column: 1; grid-row: 1; border-left: 0; border-right: 1px solid #303629; background: radial-gradient(ellipse at 50% 55%, #293021, #191d16 72%); }
+.commerce-art { min-height: 245px; gap: 22px; }
+.shop-tile { width: 130px; height: 140px; flex-shrink: 0; }
+.shop-tile svg { width: 45px; height: 45px; }
+.commerce-node { padding: 13px; }
+.commerce-node svg { width: 23px; height: 23px; }
+.commerce-caption { bottom: 0; font-size: .625rem; }
+.about-grid { gap: 20px; }
+.about-card, .stack-card, .ml-card { padding: 30px; }
+.about-card { align-self: start; }
+.middle-stack { margin-top: 48px; }
+.ml-card { margin-top: 90px; }
+.about-card h3 { font-size: 1.75rem; }
+.contact-card { min-height: 380px; padding: 55px; margin-top: 145px; }
+.contact-card h2 { font-size: clamp(3rem, 5.8vw, 5rem); line-height: 1.05; }
+.contact-card .eyebrow { font-size: .625rem; }
+footer { padding-block: 35px; margin-top: 10px; }
+
+@media (max-width: 1050px) {
+  .shell { padding-inline: 32px; }
+  .hero-grid { gap: 32px; grid-template-columns: 1.25fr 1fr; }
+  .hero-card { padding: 0; }
+  h1 { font-size: clamp(3.7rem, 7.5vw, 5rem); }
+  .focus-card { min-height: 400px; padding: 26px; }
+  .focus-card .code-art { min-height: 230px; }
+  .project { width: calc(100% - 25px); }
+  .project-copy { padding: 28px; }
+  .project-art { padding: 28px 20px; }
+  .project-top { margin-bottom: 30px; }
+  .project-wordmark { font-size: 3rem; }
+  .shop-tile { width: 110px; height: 125px; }
+  .commerce-art { gap: 16px; }
+  .commerce-node { padding: 10px; }
+  .about-card, .stack-card, .ml-card { padding: 27px; }
+  .ml-card { margin-top: 15px; }
+  .contact-card { padding: 40px; }
+}
+@media (max-width: 760px) {
+  :root { scroll-padding-top: 100px; }
+  .shell { padding-inline: 22px; }
+  .header { height: 64px; margin-top: 12px; padding: 0 16px; top: 10px; }
+  .hero-grid { grid-template-columns: 1fr; gap: 40px; padding-block: 60px 45px; min-height: 0; }
+  h1 { font-size: clamp(4rem, 11.5vw, 6rem); }
+  .hero-description { max-width: 470px; }
+  .hero-actions { margin-bottom: 25px; }
+  .focus-card { min-height: 210px; grid-template-columns: 1fr 190px; padding: 27px; }
+  .focus-card .code-art { min-height: 155px; }
+  .focus-title { font-size: 1.5rem; }
+  .discipline-band { padding-block: 22px; }
+  .discipline-track { font-size: 3rem; gap: 28px; }
+  #proyectos, #sobre-mi { padding-top: 85px; }
+  .section-heading { margin-bottom: 36px; align-items: flex-start; flex-direction: column; gap: 25px; }
+  .section-heading h2 { font-size: clamp(2.5rem, 8vw, 3.5rem); margin-top: 17px; }
+  .section-intro { font-size: .9375rem; max-width: none; }
+  .section-intro br { display: none; }
+  .project-grid { gap: 45px; }
+  .project, .project.caserit { width: 100%; grid-template-columns: 1fr; }
+  .project-copy { padding: 30px; }
+  .project h3 { font-size: 2.75rem; }
+  .project-top { margin-bottom: 25px; }
+  .project-copy > p { margin-top: 14px; }
+  .project-tech { margin: 21px 0 28px; }
+  .project-art { padding: 36px 30px; border: 0; border-top: 1px solid #303629; }
+  .project-wordmark { font-size: 3rem; }
+  .architecture { max-width: 440px; width: 100%; margin: 28px auto 0; }
+  .caserit .project-copy { grid-column: 1; grid-row: auto; }
+  .caserit-art { grid-column: 1; grid-row: auto; }
+  .commerce-art { min-height: 235px; gap: 35px; }
+  .shop-tile { width: 130px; height: 140px; }
+  .about-grid { gap: 16px; }
+  .middle-stack { margin-top: 35px; }
+  .ml-card { margin-top: 0; }
+  .contact-card { min-height: 0; margin-top: 85px; padding: 35px; gap: 35px; }
+  .contact-card h2 { font-size: 3.5rem; }
+}
+@media (max-width: 540px) {
+  .shell { padding-inline: 16px; }
+  .header { height: 60px; padding-inline: 12px; border-radius: 13px; }
+  .brand { font-size: .875rem; gap: 6px; }
+  .brand-symbol { width: 28px; height: 28px; font-size: 1.3rem; }
+  nav { gap: 12px; }
+  nav > a { font-size: .6875rem; }
+  nav > a:nth-child(2) { display: block; }
+  .nav-contact { padding: 8px; }
+  .hero-grid { padding-top: 47px; gap: 34px; }
+  .hero-card .eyebrow { font-size: .5625rem; }
+  h1 { font-size: clamp(3.35rem, 14.7vw, 5rem); margin-top: 25px; }
+  .hero-description { font-size: .9375rem; margin-top: 25px; }
+  .hero-actions { gap: 19px; }
+  .scroll-cue { font-size: .5625rem; }
+  .focus-card { padding: 23px; grid-template-columns: 1fr 115px; min-height: 195px; }
+  .focus-title { font-size: 1.25rem; }
+  .focus-card .code-art { min-height: 135px; }
+  .focus-tags span { font-size: .5625rem; }
+  .discipline-track { font-size: 2.5rem; gap: 23px; }
+  .section-heading .eyebrow { font-size: .5625rem; }
+  .section-heading h2 { font-size: clamp(2.35rem, 9.2vw, 3rem); }
+  .project-copy { padding: 26px 24px; }
+  .project h3 { font-size: 2.5rem; }
+  .project-art { padding: 32px 18px; }
+  .project-wordmark { font-size: 2.75rem; }
+  .project-tech { font-size: .6875rem; gap: 9px 12px; }
+  .project-button { font-size: .8125rem; gap: 8px; }
+  .project-bottom > .mono { font-size: .5625rem; }
+  .architecture { padding: 15px 10px 0; }
+  .arch-node > span { font-size: .625rem; }
+  .diagram-footer { font-size: .5rem; }
+  .connector { width: 7px; margin-inline: 1px; }
+  .commerce-art { gap: 22px; }
+  .shop-tile { width: 112px; height: 125px; }
+  .commerce-node { padding: 10px; }
+  .commerce-caption { font-size: .5625rem; }
+  .about-card, .stack-card, .ml-card { padding: 26px; }
+  .middle-stack { margin-top: 0; }
+  .about-card h3 { font-size: 1.5rem; }
+  .contact-card { padding: 31px 25px 40px; }
+  .contact-card h2 { font-size: clamp(2.7rem, 11vw, 3.6rem); }
+  .contact-card .eyebrow { font-size: .5625rem; }
+}
+@media (max-width: 360px) {
+  .header .brand > span:last-child { display: none; }
+  nav { gap: 15px; }
+  .hero-actions { gap: 12px; }
+  .commerce-art { gap: 14px; }
+  .project-bottom { gap: 7px; }
+}

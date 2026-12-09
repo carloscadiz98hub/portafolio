@@ -123,6 +123,10 @@ const scrollArtwork = [...document.querySelectorAll('.code-tile, .shop-tile, .ne
   element,
   container: element.closest('.card')
 }));
+const disciplineBand = document.querySelector('.discipline-band');
+const disciplineTrack = document.querySelector('.discipline-track');
+const navigationSections = [...document.querySelectorAll('main > section[id]')];
+const navigationLinks = [...document.querySelectorAll('nav a[href^="#"]')];
 let scrollFrame = 0;
 function renderScroll() {
   scrollFrame = 0;
@@ -136,8 +140,20 @@ function renderScroll() {
     const position = (viewport / 2 - (rect.top + rect.height / 2)) / viewport;
     return Math.max(-1, Math.min(1, position)) * (window.innerWidth <= 760 ? 8 : 18);
   });
+  const bandPosition = disciplineBand.getBoundingClientRect();
+  const bandOffset = motionPreference.matches ? 0 : -Math.max(0, Math.min(1, (viewport - bandPosition.top) / (viewport + bandPosition.height))) * (window.innerWidth <= 760 ? 75 : 180);
+  const sectionPositions = navigationSections.map(section => ({id: section.id, top: section.getBoundingClientRect().top}));
+  const activeSection = sectionPositions.filter(section => section.top <= viewport * .4).at(-1)?.id;
   progress.style.transform = `scaleX(${fraction})`;
-  scrollArtwork.forEach(({element}, index) => element.style.setProperty('--scroll-offset', `${offsets[index].toFixed(2)}px`));
+  scrollArtwork.forEach(({element}, index) => {
+    element.style.setProperty('--scroll-offset', `${offsets[index].toFixed(2)}px`);
+    element.style.setProperty('--scroll-x', `${(offsets[index] * (index % 2 ? -1.2 : 1.2)).toFixed(2)}px`);
+  });
+  disciplineTrack.style.setProperty('--band-offset', `${bandOffset.toFixed(2)}px`);
+  navigationLinks.forEach(link => {
+    if (link.hash === `#${activeSection}`) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  });
 }
 function scheduleScroll() {
   if (!scrollFrame) scrollFrame = requestAnimationFrame(renderScroll);

@@ -10,8 +10,9 @@ Desde esta carpeta: `python -m http.server 4173 --directory dist`. Abrir `http:/
 
 - `dist/index.html`: contenido, navegación y diagramas vectoriales originales.
 - `dist/styles.css`: paleta, composición y adaptación a móviles.
+- `dist/portfolio.css`: secciones amplias, proyectos alternados, presentación tipográfica y navegación fija.
 - `dist/script.js`: fichas de proyectos, copia del correo y animaciones de aparición.
-- `dist/scroll.css`: entradas escalonadas, animación de detalles y movimiento sutil de gráficos al desplazarse. Las tarjetas aparecen una sola vez; el movimiento reducido desactiva las animaciones y el indicador de lectura.
+- `dist/scroll.css`: entradas laterales alternadas, animación de detalles y movimiento de gráficos y de la franja tipográfica al desplazarse. Las tarjetas aparecen una sola vez; en móvil se reduce el recorrido. La preferencia de movimiento reducido desactiva las animaciones y el indicador de lectura.
 - `.openai/hosting.json`: configuración de Sites.
 
 Los gráficos de proyectos representan su arquitectura; no son capturas del producto. Los datos y tecnologías provienen de la información proporcionada por Carlos. No se incluyen métricas ni enlaces de demostración inventados. Las capturas reales se pueden agregar posteriormente dentro de cada tarjeta.
