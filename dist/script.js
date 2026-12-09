@@ -74,18 +74,82 @@ document.querySelector('#copy-email').addEventListener('click', async () => {
 });
 
 document.querySelector('#year').textContent = new Date().getFullYear();
-if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('is-visible');
-        observer.unobserve(entry.target);
-      }
-    });
-  }, {threshold: 0.08});
-  document.querySelectorAll('.reveal').forEach((element, index) => {
-    element.classList.add('is-prepared');
-    element.style.transitionDelay = `${Math.min(index % 3 * 55, 110)}ms`;
-    observer.observe(element);
+const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+const revealElements = [...document.querySelectorAll('.reveal')];
+const progress = document.createElement('div');
+progress.className = 'scroll-progress';
+progress.setAttribute('aria-hidden', 'true');
+document.body.prepend(progress);
+
+// Delay siblings together, without delaying the next section on small screens.
+document.querySelectorAll('.hero-grid, .project-grid, .about-grid, .middle-stack').forEach(group => {
+  [...group.children].filter(child => child.matches('.reveal')).forEach((element, index) => {
+    element.style.setProperty('--reveal-delay', `${index * 85}ms`);
+  });
+});
+document.querySelectorAll('.architecture-flow, .stack-card .tech-tags').forEach(group => {
+  [...group.children].forEach((element, index) => element.style.setProperty('--item-order', index));
+});
+
+let revealObserver;
+function reveal(element) {
+  element.classList.add('is-visible');
+  revealObserver?.unobserve(element);
+}
+function configureReveals() {
+  revealObserver?.disconnect();
+  if (motionPreference.matches || !('IntersectionObserver' in window)) {
+    revealElements.forEach(reveal);
+    return;
+  }
+  revealObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => { if (entry.isIntersecting) reveal(entry.target); });
+  }, {threshold: 0.06, rootMargin: '0px 0px -24px 0px'});
+  revealElements.forEach(element => {
+    if (!element.classList.contains('is-visible')) {
+      element.classList.add('is-prepared');
+      revealObserver.observe(element);
+    }
   });
 }
+
+// Keyboard navigation must never land inside an invisible card.
+document.addEventListener('focusin', event => {
+  const card = event.target.closest('.reveal');
+  if (card) reveal(card);
+});
+
+const scrollArtwork = [...document.querySelectorAll('.code-tile, .shop-tile, .network-art svg')].map(element => ({
+  element,
+  container: element.closest('.card')
+}));
+let scrollFrame = 0;
+function renderScroll() {
+  scrollFrame = 0;
+  if (document.body.classList.contains('dialog-open')) return;
+  const viewport = window.innerHeight;
+  const distance = document.documentElement.scrollHeight - viewport;
+  const fraction = distance > 0 ? Math.min(1, Math.max(0, window.scrollY / distance)) : 0;
+  const offsets = scrollArtwork.map(({container}) => {
+    if (motionPreference.matches) return 0;
+    const rect = container.getBoundingClientRect();
+    const position = (viewport / 2 - (rect.top + rect.height / 2)) / viewport;
+    return Math.max(-1, Math.min(1, position)) * (window.innerWidth <= 760 ? 8 : 18);
+  });
+  progress.style.transform = `scaleX(${fraction})`;
+  scrollArtwork.forEach(({element}, index) => element.style.setProperty('--scroll-offset', `${offsets[index].toFixed(2)}px`));
+}
+function scheduleScroll() {
+  if (!scrollFrame) scrollFrame = requestAnimationFrame(renderScroll);
+}
+window.addEventListener('scroll', scheduleScroll, {passive: true});
+window.addEventListener('resize', scheduleScroll, {passive: true});
+window.addEventListener('pageshow', scheduleScroll);
+dialog.addEventListener('close', scheduleScroll);
+motionPreference.addEventListener('change', () => {
+  configureReveals();
+  scheduleScroll();
+});
+if ('ResizeObserver' in window) new ResizeObserver(scheduleScroll).observe(document.body);
+configureReveals();
+scheduleScroll();
