@@ -240,3 +240,36 @@ footer { padding-block: 35px; margin-top: 10px; }
   .commerce-art { gap: 14px; }
   .project-bottom { gap: 7px; }
 }
+
+/* CaseritApp: capturas reales en marcos de navegador */
+.showcase { position: relative; margin-top: 30px; padding: 30px 0 6px; }
+.browser-frame { margin: 0; border: 1px solid #3a4230; border-radius: 10px; background: #0f110d; overflow: hidden; box-shadow: 0 22px 45px #0007; }
+.browser-bar { display: flex; align-items: center; gap: 5px; height: 22px; padding: 0 9px; background: #1a1e16; border-bottom: 1px solid #2c3224; }
+.browser-bar i { width: 6px; height: 6px; border-radius: 50%; background: #3d4534; }
+.browser-bar i:first-child { background: var(--lime); opacity: .8; }
+.browser-bar span { margin: 0 auto; padding-right: 33px; font-size: .5625rem; color: #8c9382; letter-spacing: .06em; }
+.browser-frame img { display: block; width: 100%; height: auto; }
+.shot-back { position: absolute; top: 0; right: 0; width: 74%; transform: rotate(3deg); filter: brightness(.5) saturate(.8); }
+.shot-front { position: relative; width: 88%; transform: rotate(-1.5deg); transition: transform .45s cubic-bezier(.2,.7,.2,1), box-shadow .45s; }
+.caserit:hover .shot-front { transform: rotate(0deg) scale(1.02); box-shadow: 0 28px 60px #000a; }
+.showcase-caption { display: block; margin-top: 22px; text-align: center; font-size: .5625rem; letter-spacing: .1em; color: var(--muted); }
+
+/* Galería dentro del detalle del proyecto */
+dialog:has(.dialog-gallery:not([hidden])) { width: min(780px, calc(100% - 32px)); }
+.dialog-gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 28px; }
+.dialog-gallery figure { margin: 0; }
+.dialog-gallery figure:first-child { grid-column: 1 / -1; }
+.dialog-gallery img { display: block; width: 100%; height: auto; border: 1px solid #353b2c; border-radius: 10px; background: #0f110d; }
+.dialog-gallery figcaption { margin-top: 8px; font-size: .625rem; color: var(--muted); line-height: 1.5; }
+
+@media (max-width: 760px) {
+  .showcase { margin-top: 22px; padding-top: 22px; }
+  .browser-bar { height: 18px; }
+  .browser-bar span { display: none; }
+}
+@media (max-width: 540px) {
+  .dialog-gallery { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shot-front, .caserit:hover .shot-front { transition: none; transform: none; }
+}

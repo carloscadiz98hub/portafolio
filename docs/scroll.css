@@ -32,7 +32,7 @@
   .reveal.is-prepared:focus-within {
     transition-delay: 0s;
   }
-  .code-tile, .shop-tile, .network-art svg {
+  .code-tile, .shot-front, .network-art svg {
     translate: var(--scroll-x, 0px) var(--scroll-offset, 0px);
   }
   .discipline-track { transform: translateX(var(--band-offset, 0px)); }
@@ -73,7 +73,7 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .reveal.is-prepared { opacity: 1; transform: none; }
-  .code-tile, .shop-tile, .network-art svg { translate: none; }
+  .code-tile, .shot-front, .network-art svg { translate: none; }
   .scroll-progress { display: none; }
   .discipline-track { transform: none; }
 }

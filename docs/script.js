@@ -13,7 +13,12 @@ const projects = {
     description: 'Plataforma web y móvil orientada a conectar comercios locales con clientes.',
     listTitle: 'Plataformas e integraciones',
     features: ['Interfaz web con React.', 'Aplicación móvil con React Native y Expo.', 'Integraciones con Cloudinary, WhatsApp y Mercado Pago.'],
-    technologies: ['React', 'React Native', 'Expo', 'Node.js', 'Express', 'PostgreSQL', 'Prisma']
+    technologies: ['React', 'React Native', 'Expo', 'Node.js', 'Express', 'PostgreSQL', 'Prisma'],
+    gallery: [
+      {src: 'img/caseritapp/inicio.webp', caption: 'Inicio · búsqueda de comercios por región y comuna', alt: 'Página de inicio de CaseritApp con buscador de comercios'},
+      {src: 'img/caseritapp/categorias.webp', caption: 'Categorías · comida, restaurantes, moda y delivery', alt: 'Sección de categorías de comercios de CaseritApp'},
+      {src: 'img/caseritapp/login.webp', caption: 'Panel del comercio · inicio de sesión', alt: 'Pantalla de inicio de sesión del panel de comercios de CaseritApp'}
+    ]
   }
 };
 
@@ -39,7 +44,21 @@ document.querySelectorAll('[data-project]').forEach(button => {
       tag.textContent = text;
       return tag;
     }));
-    dialog.querySelector('a').href = `mailto:carloscadiz2805@gmail.com?subject=${encodeURIComponent('Conversemos sobre ' + project.title.slice(0, -1))}`;
+    const gallery = document.querySelector('#dialog-gallery');
+    const shots = project.gallery || [];
+    gallery.hidden = !shots.length;
+    document.querySelector('#dialog-note').hidden = shots.length > 0;
+    gallery.replaceChildren(...shots.map(shot => {
+      const figure = document.createElement('figure');
+      const image = document.createElement('img');
+      Object.assign(image, {src: shot.src, alt: shot.alt, loading: 'lazy', decoding: 'async'});
+      const caption = document.createElement('figcaption');
+      caption.className = 'mono';
+      caption.textContent = shot.caption;
+      figure.append(image, caption);
+      return figure;
+    }));
+    dialog.querySelector('a.button').href = `mailto:carloscadiz2805@gmail.com?subject=${encodeURIComponent('Conversemos sobre ' + project.title.slice(0, -1))}`;
     document.body.classList.add('dialog-open');
     dialog.showModal();
   });
@@ -119,7 +138,7 @@ document.addEventListener('focusin', event => {
   if (card) reveal(card);
 });
 
-const scrollArtwork = [...document.querySelectorAll('.code-tile, .shop-tile, .network-art svg')].map(element => ({
+const scrollArtwork = [...document.querySelectorAll('.code-tile, .shot-front, .network-art svg')].map(element => ({
   element,
   container: element.closest('.card')
 }));
