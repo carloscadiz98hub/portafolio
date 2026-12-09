@@ -287,3 +287,6 @@ dialog:has(.dialog-gallery:not([hidden])) { width: min(780px, calc(100% - 32px))
 /* "Práctica profesional" como complemento verde y más pequeño del cargo */
 .experience-content h3 > .experience-kind { font-size: .48em; font-weight: 450; letter-spacing: -.01em; vertical-align: .12em; }
 @media (max-width: 760px) { .experience-content h3 > .experience-kind { display: block; margin-top: 2px; font-size: .6em; } .kind-sep { display: none; } }
+
+/* Separar el botón de contacto de las tecnologías en el detalle del proyecto */
+.dialog-inner > .button { margin-top: 34px; }
