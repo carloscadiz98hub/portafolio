@@ -1,5 +1,5 @@
 /* A portfolio in distinct scenes: introduction, selected work, profile, contact. */
-:root { scroll-padding-top: 120px; }
+:root { scroll-padding-top: 120px; overflow-x: clip; }
 body { overflow-x: clip; }
 .shell { max-width: 1360px; padding-inline: 54px; }
 .header {
@@ -26,7 +26,7 @@ h1 { font-size: clamp(4rem, 6.7vw, 6rem); line-height: .99; letter-spacing: -.06
 .discipline-track { display: flex; align-items: center; gap: 42px; width: max-content; font-size: clamp(2.5rem, 5vw, 4.5rem); font-weight: 600; letter-spacing: -.045em; line-height: 1.2; color: #8a8a8a; }
 .discipline-track > span:nth-of-type(even) { color: transparent; -webkit-text-stroke: 1px #666; }
 .discipline-track i { color: var(--lime); font-size: .58em; font-style: normal; }
-#proyectos, #sobre-mi { padding-top: 125px; }
+#proyectos, #experiencia, #sobre-mi { padding-top: 125px; }
 .section-heading { margin: 0 0 60px; align-items: end; gap: 36px; }
 .section-heading .eyebrow { font-size: .6875rem; letter-spacing: .12em; }
 .section-heading h2 { margin-top: 22px; font-size: clamp(2.5rem, 5.2vw, 4.5rem); line-height: 1.03; letter-spacing: -.055em; }
@@ -78,6 +78,36 @@ h1 { font-size: clamp(4rem, 6.7vw, 6rem); line-height: .99; letter-spacing: -.06
 .contact-card .eyebrow { font-size: .625rem; }
 footer { padding-block: 35px; margin-top: 10px; }
 
+/* An open timeline gives professional experience its own visual rhythm. */
+#experiencia { position: relative; }
+#experiencia .section-heading { margin-bottom: 58px; }
+#experiencia .eyebrow { color: var(--lime); }
+#experiencia h2 { font-size: clamp(2.5rem, 4.8vw, 4rem); }
+.experience-timeline { list-style: none; margin: 0; padding: 0 0 0 14px; }
+.experience-entry { position: relative; padding: 0 0 64px 56px; }
+.experience-entry:last-child { padding-bottom: 12px; }
+.experience-entry::before {
+  content: ''; position: absolute; top: 8px; left: -7px;
+  width: 12px; height: 12px; border: 2px solid #4c5144;
+  border-radius: 50%; background: var(--card); z-index: 1;
+  transition: border-color .3s, background .3s;
+}
+.experience-entry::after {
+  content: ''; position: absolute; left: 0; top: 33px; bottom: 17px;
+  width: 1px; background: var(--border);
+}
+.experience-entry:last-child::after { bottom: 0; background: linear-gradient(var(--border), transparent); }
+.experience-entry:hover::before { border-color: var(--lime); background: #29351b; }
+.experience-content { max-width: 1050px; }
+.experience-date { font-size: .8125rem; letter-spacing: .12em; line-height: 1.7; margin-bottom: 19px; }
+.experience-content h3 { font-size: clamp(1.4rem, 2.35vw, 2rem); line-height: 1.4; letter-spacing: -.035em; }
+.experience-content h3 > span { color: var(--lime); font-weight: 450; }
+.experience-company { color: var(--text); font-size: 1.125rem; font-weight: 550; margin-top: 9px; line-height: 1.6; }
+.experience-company > span { color: var(--muted); font-weight: 400; }
+.experience-description { font-size: 1.0625rem; line-height: 1.8; margin-top: 17px; max-width: 980px; }
+.experience-tags { display: flex; flex-wrap: wrap; gap: 9px; list-style: none; margin: 22px 0 0; padding: 0; }
+.experience-tags li { font-family: var(--mono); font-size: .8125rem; color: #c8c8c8; border: 1px solid #303030; background: var(--card); border-radius: 999px; padding: 8px 14px; line-height: 1.4; }
+
 @media (max-width: 1050px) {
   .shell { padding-inline: 32px; }
   .hero-grid { gap: 32px; grid-template-columns: 1.25fr 1fr; }
@@ -110,7 +140,7 @@ footer { padding-block: 35px; margin-top: 10px; }
   .focus-title { font-size: 1.5rem; }
   .discipline-band { padding-block: 22px; }
   .discipline-track { font-size: 3rem; gap: 28px; }
-  #proyectos, #sobre-mi { padding-top: 85px; }
+  #proyectos, #experiencia, #sobre-mi { padding-top: 85px; }
   .section-heading { margin-bottom: 36px; align-items: flex-start; flex-direction: column; gap: 25px; }
   .section-heading h2 { font-size: clamp(2.5rem, 8vw, 3.5rem); margin-top: 17px; }
   .section-intro { font-size: .9375rem; max-width: none; }
@@ -134,6 +164,19 @@ footer { padding-block: 35px; margin-top: 10px; }
   .ml-card { margin-top: 0; }
   .contact-card { min-height: 0; margin-top: 85px; padding: 35px; gap: 35px; }
   .contact-card h2 { font-size: 3.5rem; }
+  #experiencia .section-heading { margin-bottom: 38px; }
+  .experience-entry { padding-left: 36px; padding-bottom: 49px; }
+  .experience-content h3 { font-size: 1.5rem; }
+  .experience-content h3 > span { display: block; margin-top: 2px; }
+  .experience-description { font-size: 1rem; }
+  .experience-company { font-size: 1rem; }
+}
+@media (max-width: 650px) {
+  .header .brand > span:last-child { display: none; }
+  .header nav { gap: 12px; }
+  .header nav > a { font-size: .75rem; }
+  .header nav > a:nth-child(2) { display: block; }
+  .header .nav-contact svg { display: none; }
 }
 @media (max-width: 540px) {
   .shell { padding-inline: 16px; }
@@ -178,10 +221,21 @@ footer { padding-block: 35px; margin-top: 10px; }
   .contact-card { padding: 31px 25px 40px; }
   .contact-card h2 { font-size: clamp(2.7rem, 11vw, 3.6rem); }
   .contact-card .eyebrow { font-size: .5625rem; }
+  .header nav { gap: 10px; }
+  .header nav > a { font-size: .6875rem; }
+  #experiencia h2 { font-size: clamp(2.2rem, 8.9vw, 3rem); line-height: 1.08; }
+  .experience-timeline { padding-left: 8px; }
+  .experience-entry { padding-left: 26px; }
+  .experience-content h3 { font-size: 1.375rem; }
+  .experience-date { font-size: .75rem; margin-bottom: 15px; }
+  .experience-tags { gap: 7px; }
+  .experience-tags li { font-size: .75rem; padding: 7px 11px; }
 }
 @media (max-width: 360px) {
   .header .brand > span:last-child { display: none; }
   nav { gap: 15px; }
+  .header nav { gap: 6px; }
+  .header .nav-contact { padding-inline: 5px; }
   .hero-actions { gap: 12px; }
   .commerce-art { gap: 14px; }
   .project-bottom { gap: 7px; }
