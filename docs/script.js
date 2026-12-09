@@ -15,9 +15,10 @@ const projects = {
     features: ['Interfaz web con React.', 'Aplicación móvil con React Native y Expo.', 'Integraciones con Cloudinary, WhatsApp y Mercado Pago.'],
     technologies: ['React', 'React Native', 'Expo', 'Node.js', 'Express', 'PostgreSQL', 'Prisma'],
     gallery: [
-      {src: 'img/caseritapp/inicio.webp', caption: 'Inicio · búsqueda de comercios por región y comuna', alt: 'Página de inicio de CaseritApp con buscador de comercios'},
-      {src: 'img/caseritapp/categorias.webp', caption: 'Categorías · comida, restaurantes, moda y delivery', alt: 'Sección de categorías de comercios de CaseritApp'},
-      {src: 'img/caseritapp/login.webp', caption: 'Panel del comercio · inicio de sesión', alt: 'Pantalla de inicio de sesión del panel de comercios de CaseritApp'}
+      {src: 'img/caseritapp/portada.webp', caption: 'App móvil · inicio de sesión y vista de tienda con promociones y catálogo', alt: 'Logo de CaseritApp junto a dos pantallas de la app móvil', wide: true},
+      {src: 'img/caseritapp/app-movil.webp', caption: 'App móvil · explorar comercios, mapa, tiendas verificadas y cuenta', alt: 'Cuatro pantallas de la app móvil de CaseritApp', wide: true},
+      {src: 'img/caseritapp/panel-vendedor.webp', caption: 'Panel del comercio · datos de la tienda y catálogo de productos', alt: 'Panel web del vendedor con la ficha de la tienda y el listado de productos'},
+      {src: 'img/caseritapp/web-publica.webp', caption: 'Sitio web · portada y exploración de comercios por categoría', alt: 'Portada del sitio web de CaseritApp y página para explorar comercios'}
     ]
   }
 };
@@ -50,6 +51,7 @@ document.querySelectorAll('[data-project]').forEach(button => {
     document.querySelector('#dialog-note').hidden = shots.length > 0;
     gallery.replaceChildren(...shots.map(shot => {
       const figure = document.createElement('figure');
+      if (shot.wide) figure.className = 'wide';
       const image = document.createElement('img');
       Object.assign(image, {src: shot.src, alt: shot.alt, loading: 'lazy', decoding: 'async'});
       const caption = document.createElement('figcaption');

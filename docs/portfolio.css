@@ -256,9 +256,9 @@ footer { padding-block: 35px; margin-top: 10px; }
 
 /* Galería dentro del detalle del proyecto */
 dialog:has(.dialog-gallery:not([hidden])) { width: min(780px, calc(100% - 32px)); }
-.dialog-gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 28px; }
+.dialog-gallery { display: grid; grid-template-columns: 1fr; gap: 18px; margin-top: 28px; }
 .dialog-gallery figure { margin: 0; }
-.dialog-gallery figure:first-child { grid-column: 1 / -1; }
+.dialog-gallery figure.wide { grid-column: 1 / -1; }
 .dialog-gallery img { display: block; width: 100%; height: auto; border: 1px solid #353b2c; border-radius: 10px; background: #0f110d; }
 .dialog-gallery figcaption { margin-top: 8px; font-size: .625rem; color: var(--muted); line-height: 1.5; }
 
