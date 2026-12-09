@@ -283,3 +283,8 @@ dialog:has(.dialog-gallery:not([hidden])) { width: min(780px, calc(100% - 32px))
 .dialog-gallery video { display: block; width: 100%; aspect-ratio: 16 / 9; border: 1px solid #353b2c; border-radius: 10px; background: #0f110d; }
 @media (max-width: 760px) { .play-button { bottom: 58px; font-size: .75rem; } }
 @media (prefers-reduced-motion: reduce) { .play-button:hover { transform: translateX(-50%); } }
+
+/* Tipo de experiencia como etiqueta secundaria junto a la fecha */
+
+.experience-type { display: inline-block; margin-left: 14px; vertical-align: 1px; font-size: .625rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); border: 1px solid #333; border-radius: 999px; padding: 4px 10px; line-height: 1.4; }
+.experience-content h3 > .lime { color: var(--lime); font-weight: inherit; display: inline; margin: 0; }
