@@ -528,6 +528,9 @@ footer { gap: 12px; }
 .hero-status strong { color: var(--lime); font-weight: 600; }
 .hero-status .avail-dot { margin-bottom: 0; }
 .status-sep { margin: 0 7px; color: #5b6648; }
+.hero-status strong, .status-detail { white-space: nowrap; }
 @media (max-width: 540px) {
-  .hero-status { font-size: .6875rem; padding: 6px 11px; }
+  .hero-status { flex-wrap: wrap; row-gap: 2px; font-size: .6875rem; padding: 7px 13px; border-radius: 14px; }
+  .hero-status .status-sep { display: none; }
+  .status-detail { flex-basis: 100%; padding-left: 15px; color: #a9a9a9; }
 }
