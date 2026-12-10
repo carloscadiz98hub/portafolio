@@ -176,7 +176,7 @@ progress.setAttribute('aria-hidden', 'true');
 document.body.prepend(progress);
 
 // Delay siblings together, without delaying the next section on small screens.
-document.querySelectorAll('.hero-grid, .project-grid, .about-grid, .middle-stack').forEach(group => {
+document.querySelectorAll('.hero-grid, .tools-grid, .project-grid, .about-grid, .middle-stack').forEach(group => {
   [...group.children].filter(child => child.matches('.reveal')).forEach((element, index) => {
     element.style.setProperty('--reveal-delay', `${index * 85}ms`);
   });
