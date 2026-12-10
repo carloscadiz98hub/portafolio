@@ -457,3 +457,9 @@ body::after {
   .design-art img { transition: none; }
 }
 footer { justify-content: center; }
+footer { gap: 12px; }
+.footer-sep { color: #4a4a4a; }
+.back-to-top { font-size: .625rem; color: var(--muted); transition: color .2s; }
+.back-to-top span { display: inline-block; transition: transform .2s; }
+.back-to-top:hover { color: var(--lime); }
+.back-to-top:hover span { transform: translateY(-2px); }
