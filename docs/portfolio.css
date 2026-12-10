@@ -26,7 +26,7 @@ h1 { font-size: clamp(4rem, 6.7vw, 6rem); line-height: .99; letter-spacing: -.06
 .discipline-track { display: flex; align-items: center; gap: 42px; width: max-content; font-size: clamp(2.5rem, 5vw, 4.5rem); font-weight: 600; letter-spacing: -.045em; line-height: 1.2; color: #8a8a8a; }
 .discipline-track > span:nth-of-type(even) { color: transparent; -webkit-text-stroke: 1px #666; }
 .discipline-track i { color: var(--lime); font-size: .58em; font-style: normal; }
-#proyectos, #experiencia, #sobre-mi { padding-top: 125px; }
+#proyectos, #ia, #experiencia, #sobre-mi { padding-top: 125px; }
 .section-heading { margin: 0 0 60px; align-items: end; gap: 36px; }
 .section-heading .eyebrow { font-size: .6875rem; letter-spacing: .12em; }
 .section-heading h2 { margin-top: 22px; font-size: clamp(2.5rem, 5.2vw, 4.5rem); line-height: 1.03; letter-spacing: -.055em; }
@@ -140,7 +140,7 @@ footer { padding-block: 35px; margin-top: 10px; }
   .focus-title { font-size: 1.5rem; }
   .discipline-band { padding-block: 22px; }
   .discipline-track { font-size: 3rem; gap: 28px; }
-  #proyectos, #experiencia, #sobre-mi { padding-top: 85px; }
+  #proyectos, #ia, #experiencia, #sobre-mi { padding-top: 85px; }
   .section-heading { margin-bottom: 36px; align-items: flex-start; flex-direction: column; gap: 25px; }
   .section-heading h2 { font-size: clamp(2.5rem, 8vw, 3.5rem); margin-top: 17px; }
   .section-intro { font-size: .9375rem; max-width: none; }
