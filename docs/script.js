@@ -213,7 +213,7 @@ document.addEventListener('focusin', event => {
   if (card) reveal(card);
 });
 
-const scrollArtwork = [...document.querySelectorAll('.code-tile, .shot-front, .network-art svg')].map(element => ({
+const scrollArtwork = [...document.querySelectorAll('.portrait-wrap, .shot-front, .network-art svg')].map(element => ({
   element,
   container: element.closest('.card')
 }));
