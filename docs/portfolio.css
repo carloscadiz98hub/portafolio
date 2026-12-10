@@ -456,3 +456,4 @@ body::after {
   .design-tools li:hover { transform: none; }
   .design-art img { transition: none; }
 }
+footer { justify-content: center; }
