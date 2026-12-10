@@ -578,3 +578,22 @@ scheduleScroll();
     });
   }, {passive: true});
 })();
+
+// Fluidez: precarga y decodifica las imágenes en segundo plano para que el scroll rápido no se trabe.
+(() => {
+  const idle = window.requestIdleCallback || (fn => setTimeout(() => fn({timeRemaining: () => 8}), 120));
+  const start = () => {
+    const pending = [...document.querySelectorAll('img[loading="lazy"]')];
+    const next = deadline => {
+      while (pending.length && deadline.timeRemaining() > 4) {
+        const img = pending.shift();
+        img.loading = 'eager';
+        if (img.decode) img.decode().catch(() => {});
+      }
+      if (pending.length) idle(next);
+    };
+    idle(next);
+  };
+  if (document.readyState === 'complete') setTimeout(start, 400);
+  else window.addEventListener('load', () => setTimeout(start, 400), {once: true});
+})();
