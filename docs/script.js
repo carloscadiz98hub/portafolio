@@ -278,11 +278,24 @@ function renderScroll() {
     element.style.setProperty('--scroll-offset', `${offsets[index].toFixed(2)}px`);
     element.style.setProperty('--scroll-x', `${(offsets[index] * (index % 2 ? -1.2 : 1.2)).toFixed(2)}px`);
   });
-  disciplineTrack.style.setProperty('--band-offset', `${bandOffset.toFixed(2)}px`);
+  setBandTarget(bandOffset);
   navigationLinks.forEach(link => {
     if (link.hash === `#${activeSection}`) link.setAttribute('aria-current', 'location');
     else link.removeAttribute('aria-current');
   });
+}
+// La franja se acerca a su posición con inercia para que el movimiento sea suave.
+let bandCurrent = null, bandTarget = 0, bandFrame = 0;
+function animateBand() {
+  bandCurrent += (bandTarget - bandCurrent) * 0.1;
+  if (Math.abs(bandTarget - bandCurrent) < 0.3) bandCurrent = bandTarget;
+  disciplineTrack.style.setProperty('--band-offset', `${bandCurrent.toFixed(2)}px`);
+  bandFrame = bandCurrent === bandTarget ? 0 : requestAnimationFrame(animateBand);
+}
+function setBandTarget(value) {
+  bandTarget = value;
+  if (bandCurrent === null || motionPreference.matches) { bandCurrent = value; disciplineTrack.style.setProperty('--band-offset', `${value.toFixed(2)}px`); return; }
+  if (!bandFrame) bandFrame = requestAnimationFrame(animateBand);
 }
 function scheduleScroll() {
   if (!scrollFrame) scrollFrame = requestAnimationFrame(renderScroll);
