@@ -767,3 +767,6 @@ body::before, body::after { transform: translateZ(0); will-change: transform; }
   .about-facts svg { width: 15px; height: 15px; }
   .about-facts dd { margin: 0; font-size: .8125rem; }
 }
+
+/* Franja de disciplinas: separador como punto blanco */
+.discipline-track i { flex: none; width: .3em; height: .3em; border-radius: 50%; background: #f2f2f2; }
