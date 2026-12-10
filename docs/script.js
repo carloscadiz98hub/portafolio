@@ -514,7 +514,11 @@ scheduleScroll();
   document.querySelectorAll('.terminal-open').forEach(button => button.addEventListener('click', () => {
     open();
     const preset = button.querySelector('.ht-cmd');
-    if (preset) run(preset.dataset.full || preset.textContent);
+    if (!preset) return;
+    const command = (preset.dataset.full || preset.textContent).trim();
+    // Comandos que abren otra app (WhatsApp) no se ejecutan solos: quedan escritos para confirmar con Enter.
+    if (/^sudo\b/i.test(command)) { run('ayuda'); input.value = command; input.focus(); }
+    else { input.value = ''; run(command); }
   }));
 
   // Vista previa en el inicio: escribe y borra comandos de ejemplo.
