@@ -543,3 +543,16 @@ footer { gap: 12px; }
 @media (max-width: 760px) {
   .section-heading .section-intro { text-align: left; max-width: none; }
 }
+
+/* Inicio: disponibilidad sobre la tarjeta de la foto, a la altura del encabezado */
+.hero-grid { align-items: start; }
+.focus-col { display: flex; flex-direction: column; align-items: flex-end; gap: 18px; min-width: 0; }
+.focus-col > .focus-card { width: 100%; }
+@media (max-width: 760px) {
+  .focus-col { align-items: flex-start; gap: 14px; }
+}
+@media (max-width: 900px) {
+  .focus-col .hero-status { flex-wrap: wrap; row-gap: 2px; border-radius: 14px; }
+  .focus-col .hero-status .status-sep { display: none; }
+  .focus-col .status-detail { flex-basis: 100%; padding-left: 15px; color: #a9a9a9; }
+}
