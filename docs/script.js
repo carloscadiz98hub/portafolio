@@ -366,3 +366,191 @@ scheduleScroll();
     observer.observe(heading);
   });
 })();
+
+// 1 · "Lógica por dentro": alterna la tarjeta de la foto con el perfil escrito como código.
+(() => {
+  const card = document.querySelector('.focus-card');
+  const toggle = card && card.querySelector('.code-toggle');
+  if (!toggle) return;
+  const view = card.querySelector('#code-view');
+  const label = toggle.querySelector('.code-toggle-label');
+  toggle.addEventListener('click', () => {
+    const on = !card.classList.contains('is-code');
+    card.classList.toggle('is-code', on);
+    toggle.setAttribute('aria-pressed', String(on));
+    view.setAttribute('aria-hidden', String(!on));
+    label.textContent = on ? 'Ver foto' : 'Ver código';
+  });
+})();
+
+// 2 · Terminal escondida: se abre con "/" o desde el pie de página.
+(() => {
+  const term = document.querySelector('#terminal');
+  if (!term || typeof term.showModal !== 'function') return;
+  const out = term.querySelector('#terminal-output');
+  const body = term.querySelector('#terminal-body');
+  const form = term.querySelector('#terminal-form');
+  const input = term.querySelector('#terminal-input');
+  const WA = 'https://wa.me/56975771214?text=' + encodeURIComponent('Hola Carlos, vi tu portafolio y me gustaría conversar contigo.');
+  const EMAIL = 'carloscadiz2805@gmail.com';
+  const history = [];
+  let historyIndex = 0;
+  let greeted = false;
+
+  const line = (content, cls = '') => {
+    const div = document.createElement('div');
+    if (cls) div.className = cls;
+    if (content instanceof Node) div.append(content); else div.textContent = content;
+    out.append(div);
+    body.scrollTop = body.scrollHeight;
+    return div;
+  };
+  const link = (text, href) => Object.assign(document.createElement('a'), {textContent: text, href, target: '_blank', rel: 'noopener'});
+  const action = (text, fn) => {
+    const button = Object.assign(document.createElement('button'), {type: 'button', textContent: text});
+    button.addEventListener('click', fn);
+    return button;
+  };
+  const go = selector => { term.close(); document.querySelector(selector)?.scrollIntoView({behavior: 'smooth'}); };
+  const openProject = key => { term.close(); document.querySelector(`[data-project="${key}"]`)?.click(); };
+  const projectKeys = {aula: 'aula', 'aula-viva': 'aula', caseritapp: 'caserit', caserit: 'caserit', perfumes: 'vision', vision: 'vision', modelos: 'ml', ml: 'ml'};
+
+  const commands = {
+    ayuda: {desc: 'muestra esta lista', run() {
+      line('Comandos disponibles:', 't-ok');
+      Object.entries(commands).forEach(([name, c]) => c.desc && line(`  ${name.padEnd(13)} ${c.desc}`));
+      line('Tip: usa Tab para autocompletar y ↑ ↓ para el historial.', 't-muted');
+    }},
+    'sobre-mi': {desc: 'quién soy', run() {
+      line('Carlos Cádiz Zapata · Ingeniero Civil en Informática (UBB).');
+      line('Desarrollo aplicaciones web de principio a fin, con foco en Frontend e IA.');
+      line('Concepción, Chile · disponibilidad inmediata: presencial, híbrido u online.', 't-muted');
+    }},
+    proyectos: {desc: 'lista mis proyectos', run() {
+      [['aula', 'Aula Viva', 'reservas universitarias · proyecto de título'], ['caseritapp', 'CaseritApp', 'comercios locales · web y móvil'], ['perfumes', 'Detección de perfumes', 'visión por computadora · YOLO'], ['modelos', 'Modelos predictivos', 'machine learning · notebooks']]
+        .forEach(([key, name, info]) => {
+          const row = document.createElement('span');
+          row.append('  ', action(name, () => openProject(projectKeys[key])), ` — ${info}`);
+          line(row);
+        });
+      line('Escribe "abrir <nombre>" (por ejemplo: abrir aula) o haz clic en uno.', 't-muted');
+    }},
+    abrir: {desc: 'abre un proyecto: aula, caseritapp, perfumes, modelos', run(arg) {
+      const key = projectKeys[(arg || '').toLowerCase()];
+      if (!key) return line('Uso: abrir aula | caseritapp | perfumes | modelos', 't-err');
+      openProject(key);
+    }},
+    stack: {desc: 'herramientas que uso', run() {
+      line('Frontend   React · React Native · TypeScript · Tailwind CSS');
+      line('Backend    Node.js · Express · PostgreSQL · Prisma · SQL Server');
+      line('IA         Python · Scikit-learn · YOLO · OpenCV · PyTorch');
+      line('Flujo      Git · GitHub · Docker · AWS · Jira · Figma');
+    }},
+    experiencia: {desc: 'dónde he trabajado', run() {
+      line('2026  Tutor académico · Universidad del Bío-Bío');
+      line('2026  Desarrollo Full Stack · Zimexa (práctica II)');
+      line('2025  Desarrollo de software · Escuela Blanco Encalada (práctica I)');
+      line(action('ver experiencia →', () => go('#experiencia')));
+    }},
+    cv: {desc: 'abre mi CV en PDF', run() { line(link('Carlos-Cadiz-Zapata-CV.pdf', 'cv/Carlos-Cadiz-Zapata-CV.pdf')); window.open('cv/Carlos-Cadiz-Zapata-CV.pdf', '_blank', 'noopener'); }},
+    contacto: {desc: 'WhatsApp, correo y redes', run() {
+      const row = document.createElement('span');
+      row.append(link('WhatsApp', WA), '  ·  ', action(EMAIL + ' (copiar)', async () => {
+        try { await navigator.clipboard.writeText(EMAIL); line('Correo copiado ✓', 't-ok'); } catch { line(EMAIL); }
+      }));
+      line(row);
+      const social = document.createElement('span');
+      social.append(link('GitHub', 'https://github.com/carloscadiz98hub'), '  ·  ', link('LinkedIn', 'https://www.linkedin.com/in/carlos-c%C3%A1diz-zapata/'));
+      line(social);
+    }},
+    ir: {desc: 'va a una sección (ej: ir contacto)', run(arg) {
+      const map = {inicio: '#inicio', herramientas: '#herramientas', proyectos: '#proyectos', ia: '#ia', experiencia: '#experiencia', 'sobre-mi': '#sobre-mi', contacto: '#contacto'};
+      const target = map[(arg || '').toLowerCase()];
+      if (!target) return line('Uso: ir ' + Object.keys(map).join(' | '), 't-err');
+      go(target);
+    }},
+    limpiar: {desc: 'limpia la pantalla', run() { out.replaceChildren(); }},
+    salir: {desc: 'cierra la terminal', run() { term.close(); }},
+    whoami: {run() { commands['sobre-mi'].run(); }},
+    help: {run() { commands.ayuda.run(); }},
+    clear: {run() { commands.limpiar.run(); }},
+    exit: {run() { term.close(); }},
+    ls: {run() { line('herramientas/  proyectos/  ia/  experiencia/  sobre-mi/  contacto/  cv.pdf'); }},
+    sudo: {run(arg) {
+      if ((arg || '').toLowerCase().startsWith('contratar')) {
+        line('[sudo] permiso concedido. Abriendo WhatsApp…', 't-ok');
+        window.open(WA, '_blank', 'noopener');
+      } else line('Permiso denegado. Prueba con: sudo contratar', 't-err');
+    }}
+  };
+
+  const run = raw => {
+    const text = raw.trim();
+    if (!text) return;
+    const cmdLine = document.createElement('span');
+    cmdLine.innerHTML = '<span class="t-user">carlos@portafolio</span>:<span class="t-path">~</span>$ ';
+    cmdLine.append(text);
+    line(cmdLine, 't-cmd');
+    history.push(text);
+    historyIndex = history.length;
+    const [name, ...rest] = text.split(/\s+/);
+    const command = commands[name.toLowerCase()];
+    if (command) command.run(rest.join(' '));
+    else line(`Comando no encontrado: ${name}. Escribe "ayuda" para ver la lista.`, 't-err');
+  };
+
+  const open = () => {
+    if (term.open) return;
+    document.querySelector('#project-dialog')?.open && document.querySelector('#project-dialog').close();
+    term.showModal();
+    if (!greeted) {
+      greeted = true;
+      line('Bienvenido a la terminal del portafolio de Carlos Cádiz.', 't-ok');
+      line('Escribe "ayuda" para ver los comandos, o prueba "proyectos".', 't-muted');
+    }
+    input.focus();
+  };
+
+  document.querySelectorAll('.terminal-open').forEach(button => button.addEventListener('click', open));
+  term.querySelector('.terminal-close').addEventListener('click', () => term.close());
+  term.addEventListener('click', event => { if (event.target === term) term.close(); });
+  body.addEventListener('click', event => { if (!event.target.closest('a, button')) input.focus(); });
+  form.addEventListener('submit', event => { event.preventDefault(); run(input.value); input.value = ''; });
+  input.addEventListener('keydown', event => {
+    if (event.key === 'ArrowUp' && history.length) {
+      event.preventDefault(); historyIndex = Math.max(0, historyIndex - 1); input.value = history[historyIndex];
+    } else if (event.key === 'ArrowDown' && history.length) {
+      event.preventDefault(); historyIndex = Math.min(history.length, historyIndex + 1); input.value = history[historyIndex] || '';
+    } else if (event.key === 'Tab') {
+      event.preventDefault();
+      const value = input.value.trim().toLowerCase();
+      const matches = Object.keys(commands).filter(name => commands[name].desc && name.startsWith(value));
+      if (matches.length === 1) input.value = matches[0] + ' ';
+      else if (matches.length > 1) line(matches.join('   '), 't-muted');
+    }
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key !== '/' || event.ctrlKey || event.metaKey || event.altKey) return;
+    if (event.target.closest('input, textarea, [contenteditable="true"]')) return;
+    event.preventDefault();
+    open();
+  });
+})();
+
+// 4 · Brillo que sigue al mouse sobre las tarjetas.
+(() => {
+  if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let frame = 0, last;
+  document.addEventListener('pointermove', event => {
+    last = event;
+    if (frame) return;
+    frame = requestAnimationFrame(() => {
+      frame = 0;
+      const card = last.target.closest && last.target.closest('.card:not(.hero-card)');
+      if (!card) return;
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty('--mx', `${last.clientX - rect.left}px`);
+      card.style.setProperty('--my', `${last.clientY - rect.top}px`);
+    });
+  }, {passive: true});
+})();
