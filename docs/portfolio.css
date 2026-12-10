@@ -425,9 +425,16 @@ body::after {
 }
 
 /* Sobre mí: datos rápidos */
-.about-facts { list-style: none; display: flex; flex-wrap: wrap; gap: 7px; margin: 18px 0 0; padding: 0; }
-.about-facts li { padding: 6px 10px; border: 1px solid #303030; border-radius: 6px; background: var(--surface); font-size: .6875rem; color: #d4d4d4; }
-.about-facts li:first-child { border-color: #46522f; color: var(--lime); }
+.about-facts { display: grid; gap: 8px; margin: 20px 0 0; }
+.about-facts .fact { display: grid; grid-template-columns: 18px 1fr; column-gap: 12px; align-items: center; padding: 10px 13px; border: 1px solid #2b2b2b; border-radius: 10px; background: #1c1c1c; }
+.about-facts svg { grid-row: span 2; width: 17px; height: 17px; color: #8a8a8a; }
+.about-facts dt { font-size: .5625rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.about-facts dd { margin: 2px 0 0; font-size: .8125rem; line-height: 1.45; color: #e6e6e6; }
+.about-facts .fact-available { border-color: #3a4728; background: linear-gradient(110deg, #1d2316, #1c1c1c 70%); }
+.about-facts .fact-available svg, .about-facts .fact-available dt { color: var(--lime); }
+.avail-dot { display: inline-block; width: 7px; height: 7px; margin: 0 8px 1px 0; border-radius: 50%; background: var(--lime); box-shadow: 0 0 0 0 #a3e63580; animation: avail-pulse 2.2s ease-out infinite; }
+@keyframes avail-pulse { 70% { box-shadow: 0 0 0 7px #a3e63500; } 100% { box-shadow: 0 0 0 0 #a3e63500; } }
+@media (prefers-reduced-motion: reduce) { .avail-dot { animation: none; } }
 
 /* Diseño y edición: tarjeta con logos de Adobe */
 .design-card { flex: 1; display: flex; flex-direction: column; }
