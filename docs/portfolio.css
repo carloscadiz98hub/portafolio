@@ -386,3 +386,12 @@ dialog:has(.dialog-gallery:not([hidden])) { width: min(780px, calc(100% - 32px))
 @media (prefers-reduced-motion: reduce) {
   .tools-list li:hover { transform: none; }
 }
+
+/* Herramientas de cada proyecto: chips con logo y color de marca */
+.project-tech { gap: 8px; }
+.project-tech .tool-chip, .tech-tags .tool-chip { display: inline-flex; align-items: center; gap: 7px; padding: 6px 10px 6px 8px; border-radius: 8px; border: 1px solid color-mix(in srgb, var(--c) 42%, #2a2a2a); background: color-mix(in srgb, var(--c) 11%, #161616); color: color-mix(in srgb, var(--c) 30%, #ececec); white-space: nowrap; transition: border-color .2s, background .2s; }
+.project-tech .tool-chip:hover, .tech-tags .tool-chip:hover { border-color: color-mix(in srgb, var(--c) 70%, #2a2a2a); background: color-mix(in srgb, var(--c) 18%, #161616); }
+.tool-chip img { width: 14px; height: 14px; flex-shrink: 0; }
+.tool-chip .tool-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--c); box-shadow: 0 0 8px var(--c); flex-shrink: 0; }
+.tech-tags .tool-chip { padding: 7px 11px 7px 9px; }
+.tech-tags .tool-chip img { width: 16px; height: 16px; }

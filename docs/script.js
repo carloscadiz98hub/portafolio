@@ -77,6 +77,34 @@ const projects = {
   }
 };
 
+// Logo y color de marca para las herramientas de cada proyecto (sin logo: verde lima).
+const toolBrands = {
+  'React': ['react', '#61DAFB'], 'React Native': ['react', '#61DAFB'], 'TypeScript': ['typescript', '#4183CB'],
+  'Node.js': ['nodedotjs', '#5FA04E'], 'Express': ['express'], 'PostgreSQL': ['postgresql', '#587BE5'],
+  'Prisma': ['prisma'], 'Expo': ['expo'], 'Python': ['python', '#4F86B5'], 'YOLO26': ['ultralytics', '#7A82AA'],
+  'YOLO26 · Ultralytics': ['ultralytics', '#7A82AA'], 'OpenCV': ['opencv', '#836CEE'], 'Roboflow': ['roboflow', '#A46AE2'],
+  'PyTorch': ['pytorch', '#EE4C2C'], 'Google Colab': ['googlecolab', '#F9AB00'], 'Scikit-learn': ['scikitlearn', '#F7931E'],
+  'Pandas': ['pandas', '#857CA8'], 'NumPy': ['numpy', '#718C96'], 'Plotly': ['plotly', '#7A76FF'], 'Jupyter': ['jupyter', '#F37626']
+};
+function decorateTool(element) {
+  const name = element.textContent.trim();
+  const [slug, colour] = toolBrands[name] || [];
+  element.classList.add('tool-chip');
+  element.style.setProperty('--c', colour || 'var(--lime)');
+  let mark;
+  if (slug) {
+    mark = document.createElement('img');
+    Object.assign(mark, {src: `img/tools/${slug}.svg`, alt: '', width: 14, height: 14, decoding: 'async'});
+  } else {
+    mark = document.createElement('i');
+    mark.className = 'tool-dot';
+  }
+  mark.setAttribute('aria-hidden', 'true');
+  element.prepend(mark);
+  return element;
+}
+document.querySelectorAll('.project-tech > span').forEach(decorateTool);
+
 const dialog = document.querySelector('#project-dialog');
 let projectTrigger;
 document.querySelectorAll('[data-project]').forEach(button => {
@@ -97,7 +125,7 @@ document.querySelectorAll('[data-project]').forEach(button => {
     technologies.replaceChildren(...project.technologies.map(text => {
       const tag = document.createElement('span');
       tag.textContent = text;
-      return tag;
+      return decorateTool(tag);
     }));
     const gallery = document.querySelector('#dialog-gallery');
     const shots = project.gallery || [];
