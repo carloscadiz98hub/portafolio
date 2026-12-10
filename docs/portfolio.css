@@ -395,3 +395,17 @@ dialog:has(.dialog-gallery:not([hidden])) { width: min(780px, calc(100% - 32px))
 .tool-chip .tool-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--c); box-shadow: 0 0 8px var(--c); flex-shrink: 0; }
 .tech-tags .tool-chip { padding: 7px 11px 7px 9px; }
 .tech-tags .tool-chip img { width: 16px; height: 16px; }
+
+/* Fondo de la página: resplandores lima difusos y trama de puntos muy suave */
+body::before, body::after { content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+body::before {
+  background:
+    radial-gradient(ellipse 55% 45% at 8% -8%, #a3e63512, transparent 70%),
+    radial-gradient(ellipse 45% 40% at 105% 55%, #a3e6350b, transparent 70%),
+    radial-gradient(ellipse 60% 35% at 40% 110%, #5b8a1a0d, transparent 70%);
+}
+body::after {
+  background: radial-gradient(circle at 1px 1px, #ffffff0d 1px, transparent 1.6px) 0 0 / 30px 30px;
+  -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 30%, #000 0%, #0008 55%, transparent 100%);
+  mask-image: radial-gradient(ellipse 75% 65% at 50% 30%, #000 0%, #0008 55%, transparent 100%);
+}
