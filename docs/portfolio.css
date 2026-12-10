@@ -586,3 +586,10 @@ footer { gap: 12px; }
   .ml-card p { font-size: .8125rem; line-height: 1.65; }
   .ml-card .interest-label { padding-top: 14px; }
 }
+
+/* Contacto en pantallas angostas: botón, correo y enlaces centrados en la tarjeta */
+@media (max-width: 760px) {
+  .contact-actions { align-self: center; align-items: center; text-align: center; }
+  .contact-actions .copy-email, .contact-actions .social-links { justify-content: center; }
+  .contact-actions .copy-status { left: 0; right: 0; }
+}
