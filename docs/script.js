@@ -270,7 +270,7 @@ function renderScroll() {
     return Math.max(-1, Math.min(1, position)) * (window.innerWidth <= 760 ? 8 : 18);
   });
   const bandPosition = disciplineBand.getBoundingClientRect();
-  const bandOffset = motionPreference.matches ? 0 : -Math.max(0, Math.min(1, (viewport - bandPosition.top) / (viewport + bandPosition.height))) * (window.innerWidth <= 760 ? 75 : 180);
+  const bandOffset = motionPreference.matches ? 0 : -Math.max(0, Math.min(1, (viewport - bandPosition.top) / (viewport + bandPosition.height))) * (window.innerWidth <= 760 ? Math.max(75, disciplineTrack.scrollWidth - disciplineBand.clientWidth) : 180);
   const sectionPositions = navigationSections.map(section => ({id: section.id, top: section.getBoundingClientRect().top}));
   const activeSection = sectionPositions.filter(section => section.top <= viewport * .4).at(-1)?.id;
   progress.style.transform = `scaleX(${fraction})`;
