@@ -712,3 +712,29 @@ body::before, body::after { transform: translateZ(0); will-change: transform; }
 
 /* Becas: segunda línea bajo la universidad */
 .education.award { margin-top: 12px; padding-top: 0; border-top: 0; }
+
+/* Menú desplegable en celulares */
+.nav-toggle, .mobile-menu { display: none; }
+@media (max-width: 540px) {
+  .header nav > a:not(.nav-contact) { display: none !important; }
+  .header .brand > span:last-child { display: inline; }
+  .header nav { gap: 8px; }
+  .header .nav-contact { height: 38px; padding: 0 13px; font-size: .75rem; }
+  .nav-toggle { display: grid; place-content: center; gap: 4px; width: 38px; height: 38px; border: 1px solid #383838; border-radius: 9px; background: #151515; cursor: pointer; }
+  .nav-toggle span { display: block; width: 16px; height: 1.5px; border-radius: 2px; background: var(--text); transition: transform .25s, opacity .2s; }
+  .menu-open .nav-toggle { border-color: #a3e63566; }
+  .menu-open .nav-toggle span:nth-child(1) { transform: translateY(5.5px) rotate(45deg); }
+  .menu-open .nav-toggle span:nth-child(2) { opacity: 0; }
+  .menu-open .nav-toggle span:nth-child(3) { transform: translateY(-5.5px) rotate(-45deg); }
+  .mobile-menu { display: grid; position: absolute; top: calc(100% + 8px); left: 0; right: 0; padding: 8px; border: 1px solid #2b2b2b; border-radius: 14px; background: #0e0e0e; box-shadow: 0 18px 40px #000a; opacity: 0; transform: translateY(-6px); transition: opacity .2s, transform .2s; }
+  .mobile-menu[hidden] { display: none; }
+  .mobile-menu.is-open { opacity: 1; transform: none; }
+  .mobile-menu a { display: flex; align-items: center; gap: 14px; min-height: 50px; padding: 0 14px; border-radius: 10px; color: var(--text); font-size: 1.0625rem; font-weight: 500; letter-spacing: -.01em; }
+  .mobile-menu a + a { background: linear-gradient(#1f1f1f, #1f1f1f) top center / calc(100% - 28px) 1px no-repeat; }
+  .mobile-menu a .mono { color: var(--muted); font-size: .6875rem; }
+  .mobile-menu a:active, .mobile-menu a:hover { background: #171a12; }
+  .mobile-menu a[aria-current="location"] { color: var(--lime); }
+  .mobile-menu a[aria-current="location"] .mono { color: var(--lime); }
+}
+@media (max-width: 340px) { .header .brand > span:last-child { display: none; } }
+@media (prefers-reduced-motion: reduce) { .mobile-menu, .nav-toggle span { transition: none; } }

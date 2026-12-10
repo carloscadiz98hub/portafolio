@@ -255,7 +255,7 @@ const scrollArtwork = [...document.querySelectorAll('.portrait-wrap, .shot-front
 const disciplineBand = document.querySelector('.discipline-band');
 const disciplineTrack = document.querySelector('.discipline-track');
 const navigationSections = [...document.querySelectorAll('main > section[id]')];
-const navigationLinks = [...document.querySelectorAll('nav a[href^="#"]')];
+const navigationLinks = [...document.querySelectorAll('nav a[href^="#"], .mobile-menu a')];
 let scrollFrame = 0;
 function renderScroll() {
   scrollFrame = 0;
@@ -596,4 +596,25 @@ scheduleScroll();
   };
   if (document.readyState === 'complete') setTimeout(start, 400);
   else window.addEventListener('load', () => setTimeout(start, 400), {once: true});
+})();
+
+// Menú desplegable para celulares
+(() => {
+  const toggle = document.querySelector('.nav-toggle');
+  const menu = document.getElementById('mobile-menu');
+  const header = document.querySelector('.header');
+  if (!toggle || !menu) return;
+  const setOpen = open => {
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+    header.classList.toggle('menu-open', open);
+    if (open) { menu.hidden = false; void menu.offsetWidth; menu.classList.add('is-open'); }
+    else { menu.classList.remove('is-open'); setTimeout(() => { if (!menu.classList.contains('is-open')) menu.hidden = true; }, 220); }
+  };
+  toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+  menu.addEventListener('click', event => { if (event.target.closest('a')) setOpen(false); });
+  header.querySelector('.nav-contact')?.addEventListener('click', () => setOpen(false));
+  document.addEventListener('click', event => { if (!header.contains(event.target) && toggle.getAttribute('aria-expanded') === 'true') setOpen(false); });
+  document.addEventListener('keydown', event => { if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') { setOpen(false); toggle.focus(); } });
+  matchMedia('(min-width: 541px)').addEventListener('change', event => { if (event.matches) setOpen(false); });
 })();
