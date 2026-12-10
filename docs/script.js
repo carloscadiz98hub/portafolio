@@ -293,3 +293,71 @@ motionPreference.addEventListener('change', () => {
 if ('ResizeObserver' in window) new ResizeObserver(scheduleScroll).observe(document.body);
 configureReveals();
 scheduleScroll();
+
+// Títulos de sección escritos como en una terminal, con el cursor del logo.
+(() => {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  const headings = document.querySelectorAll('#tools-title, #projects-title, #ai-title, #experience-title, #about-title, #contact-title');
+
+  function prepare(heading) {
+    const original = heading.innerHTML;
+    heading.setAttribute('aria-label', heading.textContent.replace(/\s+/g, ' ').trim());
+    const chars = [];
+    const walker = document.createTreeWalker(heading, NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(node => {
+      const fragment = document.createDocumentFragment();
+      for (const ch of node.textContent) {
+        const span = document.createElement('span');
+        span.className = 'type-char';
+        span.setAttribute('aria-hidden', 'true');
+        span.textContent = ch;
+        fragment.append(span);
+        chars.push(span);
+      }
+      node.replaceWith(fragment);
+    });
+    heading.classList.add('is-typing');
+    return {original, chars};
+  }
+
+  function type(heading, {original, chars}) {
+    const cursor = document.createElement('span');
+    cursor.className = 'type-cursor';
+    cursor.setAttribute('aria-hidden', 'true');
+    const step = Math.max(22, Math.min(45, 1100 / chars.length));
+    let i = 0;
+    const tick = () => {
+      const ch = chars[i++];
+      ch.classList.add('is-typed');
+      ch.after(cursor);
+      if (i < chars.length) {
+        setTimeout(tick, ch.textContent === ' ' ? step * .5 : step);
+        return;
+      }
+      setTimeout(() => {
+        cursor.classList.add('is-done');
+        setTimeout(() => {
+          heading.innerHTML = original;
+          heading.classList.remove('is-typing');
+          heading.removeAttribute('aria-label');
+        }, 400);
+      }, 2200);
+    };
+    setTimeout(tick, 250);
+  }
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      observer.unobserve(entry.target);
+      type(entry.target, entry.target._typing);
+    });
+  }, {threshold: .6});
+
+  headings.forEach(heading => {
+    heading._typing = prepare(heading);
+    observer.observe(heading);
+  });
+})();

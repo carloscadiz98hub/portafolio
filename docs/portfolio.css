@@ -503,3 +503,9 @@ footer { gap: 12px; }
 @keyframes prompt-blink { 50% { opacity: 0; } }
 @media (max-width: 540px) { .brand-prompt svg { width: 18px; height: 18px; } }
 @media (prefers-reduced-motion: reduce) { .prompt-cursor { animation: none; } }
+
+/* Títulos escritos como código */
+.is-typing .type-char { visibility: hidden; }
+.is-typing .type-char.is-typed { visibility: visible; }
+.type-cursor { display: inline-block; width: .5em; height: .09em; margin: 0 -.56em 0 .06em; background: var(--lime); border-radius: 2px; vertical-align: baseline; animation: prompt-blink 1.1s steps(1) infinite; transition: opacity .4s; }
+.type-cursor.is-done { opacity: 0; animation: none; }
