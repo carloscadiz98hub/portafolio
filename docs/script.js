@@ -84,7 +84,9 @@ const toolBrands = {
   'Prisma': ['prisma'], 'Expo': ['expo'], 'Python': ['python', '#4F86B5'], 'YOLO26': ['ultralytics', '#7A82AA'],
   'YOLO26 · Ultralytics': ['ultralytics', '#7A82AA'], 'OpenCV': ['opencv', '#836CEE'], 'Roboflow': ['roboflow', '#A46AE2'],
   'PyTorch': ['pytorch', '#EE4C2C'], 'Google Colab': ['googlecolab', '#F9AB00'], 'Scikit-learn': ['scikitlearn', '#F7931E'],
-  'Pandas': ['pandas', '#857CA8'], 'NumPy': ['numpy', '#718C96'], 'Plotly': ['plotly', '#7A76FF'], 'Jupyter': ['jupyter', '#F37626']
+  'Pandas': ['pandas', '#857CA8'], 'NumPy': ['numpy', '#718C96'], 'Plotly': ['plotly', '#7A76FF'], 'Jupyter': ['jupyter', '#F37626'],
+  'C#': ['csharp', '#9E71AA'], 'SQLite': ['sqlite', '#66899A'], 'Visual Studio': ['visualstudio', '#977AB9'],
+  'Redux Toolkit': ['redux', '#916EC9'], 'Tailwind CSS': ['tailwindcss', '#06B6D4'], 'AWS': ['amazonwebservices', '#FF9900'], 'Jira': ['jira', '#4782DA']
 };
 function decorateTool(element) {
   const name = element.textContent.trim();
@@ -103,7 +105,7 @@ function decorateTool(element) {
   element.prepend(mark);
   return element;
 }
-document.querySelectorAll('.project-tech > span').forEach(decorateTool);
+document.querySelectorAll('.project-tech > span, .experience-tags > li').forEach(decorateTool);
 
 const dialog = document.querySelector('#project-dialog');
 let projectTrigger;
