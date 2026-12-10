@@ -556,3 +556,35 @@ footer { gap: 12px; }
   .focus-col .hero-status .status-sep { display: none; }
   .focus-col .status-detail { flex-basis: 100%; padding-left: 15px; color: #a9a9a9; }
 }
+
+/* Sobre mí en celular: tarjetas más compactas */
+@media (max-width: 760px) {
+  .about-grid { gap: 12px; }
+  .about-card, .design-card, .ml-card { padding: 22px; }
+  .about-card p { font-size: .8125rem; line-height: 1.65; margin-bottom: 10px; }
+  .about-card { position: relative; }
+  .about-monogram { position: absolute; top: 14px; right: 18px; width: 44px; height: 44px; font-size: 1.25rem; border-radius: 12px; margin: 0; float: none; }
+  .about-monogram .monogram-cross { width: 18px; height: 18px; font-size: .8rem; right: -5px; bottom: -5px; }
+  .about-card > .eyebrow + .about-monogram + p, .about-card > .about-monogram + p { margin-top: 18px; }
+  .about-facts { gap: 6px; margin-top: 14px; }
+  .about-facts .fact { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 9px 12px; }
+  .about-facts svg { display: none; }
+  .about-facts dd { margin: 0; font-size: .78rem; text-align: right; }
+  .education { margin-top: 16px; padding-top: 14px; }
+
+  .design-art { min-height: 96px; margin: 4px 0 8px; }
+  .design-art img { width: 46px; height: 46px; border-radius: 11px; }
+  .design-art::before { width: 170px; height: 96px; }
+  .design-card h3 { font-size: 1.35rem; }
+  .design-card > p { font-size: .8125rem; line-height: 1.6; margin-top: 8px; }
+  .design-tools { grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 14px; }
+  .design-tools li { justify-content: center; padding: 8px 4px; border-radius: 9px; }
+  .design-tools li img, .design-tools li span span, .design-tools li > span > :not(strong) { display: none; }
+  .design-tools li > span { font-size: 0; }
+  .design-tools strong { font-size: .75rem; white-space: nowrap; }
+
+  .ml-card h3 { margin: 8px 0 10px; }
+  .network-art svg { height: 105px; }
+  .ml-card p { font-size: .8125rem; line-height: 1.65; }
+  .ml-card .interest-label { padding-top: 14px; }
+}
