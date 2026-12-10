@@ -337,8 +337,17 @@ dialog:has(.dialog-gallery:not([hidden])) { width: min(780px, calc(100% - 32px))
 }
 
 /* Logos de Aula Viva y CaseritApp sobre una placa clara */
-.project-logo { align-self: center; display: grid; place-items: center; padding: 16px 24px; border-radius: 18px; background: #fff; box-shadow: 0 0 0 1px #ffffff1a, 0 18px 40px #0006; transition: transform .45s cubic-bezier(.2,.7,.2,1); }
-.project-logo img { display: block; height: 118px; width: auto; max-width: 100%; }
+.project-logo { --logo-tint: #dfe9f6; --logo-glow: #1d5fb033; position: relative; isolation: isolate; overflow: hidden; align-self: center; display: grid; place-items: center; padding: 18px 28px; border-radius: 20px; border: 1px solid #ffffffb3;
+  background:
+    radial-gradient(circle at 1px 1px, #0b2a5a1f 1px, transparent 1.4px) 0 0 / 12px 12px,
+    radial-gradient(ellipse 90% 70% at 50% 0%, #ffffff 0%, #ffffff00 70%),
+    linear-gradient(160deg, #ffffff 0%, #f3f7fc 45%, var(--logo-tint) 100%);
+  box-shadow: inset 0 1px 0 #fff, inset 0 -10px 24px var(--logo-glow), 0 0 0 4px #12160f, 0 0 0 5px #a3e63566, 0 0 32px #a3e6351a, 0 22px 45px #0007;
+  transition: transform .45s cubic-bezier(.2,.7,.2,1), box-shadow .45s; }
+.project-logo::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(115deg, transparent 35%, #ffffffb3 50%, transparent 65%); transform: translateX(-120%); transition: transform .9s cubic-bezier(.2,.7,.2,1); }
+.project:hover .project-logo::after { transform: translateX(120%); }
+.caserit .project-logo { --logo-tint: #d6e6f7; --logo-glow: #d6283a1f; }
+.project-logo img { position: relative; display: block; height: 118px; width: auto; max-width: 100%; }
 .project:hover .project-logo { transform: translateY(-3px); }
 @media (max-width: 760px) {
   .project-logo { padding: 12px 18px; border-radius: 14px; }
@@ -346,4 +355,5 @@ dialog:has(.dialog-gallery:not([hidden])) { width: min(780px, calc(100% - 32px))
 }
 @media (prefers-reduced-motion: reduce) {
   .project:hover .project-logo { transform: none; }
+  .project-logo::after { display: none; }
 }
