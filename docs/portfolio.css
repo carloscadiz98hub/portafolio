@@ -534,3 +534,12 @@ footer { gap: 12px; }
   .hero-status .status-sep { display: none; }
   .status-detail { flex-basis: 100%; padding-left: 15px; color: #a9a9a9; }
 }
+
+/* Textos junto a los títulos: alineados al borde derecho del contenido */
+.section-heading .section-intro { max-width: none; text-align: right; white-space: nowrap; }
+@media (max-width: 1050px) {
+  .section-heading .section-intro { white-space: normal; max-width: 390px; }
+}
+@media (max-width: 760px) {
+  .section-heading .section-intro { text-align: left; max-width: none; }
+}
