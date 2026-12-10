@@ -472,3 +472,16 @@ footer { gap: 12px; }
 /* Contacto: acceso al CV */
 .contact-cv { display: inline-flex; align-items: center; gap: 7px; }
 .contact-cv svg { width: 12px; height: 12px; }
+
+/* Experiencia: logo de cada institución */
+.experience-company { display: flex; align-items: center; gap: 14px; }
+.experience-company > .org-name { color: var(--text); font-weight: 550; }
+.experience-company .org-name > span { color: var(--muted); font-weight: 400; }
+.org-logo { flex-shrink: 0; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 13px; background: linear-gradient(150deg, #fafaf7, #e9ece3); box-shadow: 0 0 0 3px #12160f, 0 0 0 4px #a3e63540, 0 8px 18px #0006; transition: transform .25s, box-shadow .25s; }
+.org-logo img { width: 40px; height: 40px; object-fit: contain; }
+.experience-entry:hover .org-logo { transform: translateY(-2px) rotate(-3deg); box-shadow: 0 0 0 3px #12160f, 0 0 0 4px #a3e635aa, 0 10px 22px #0007; }
+@media (max-width: 540px) {
+  .org-logo { width: 44px; height: 44px; border-radius: 10px; }
+  .org-logo img { width: 33px; height: 33px; }
+}
+@media (prefers-reduced-motion: reduce) { .experience-entry:hover .org-logo { transform: none; } }
