@@ -68,7 +68,7 @@ h1 { font-size: clamp(4rem, 6.7vw, 6rem); line-height: .99; letter-spacing: -.06
 .commerce-node svg { width: 23px; height: 23px; }
 .commerce-caption { bottom: 0; font-size: .625rem; }
 .about-grid { gap: 20px; }
-.about-card, .stack-card, .ml-card { padding: 30px; }
+.about-card, .stats-card, .ml-card { padding: 30px; }
 .about-card { align-self: start; }
 .middle-stack { margin-top: 48px; }
 .ml-card { margin-top: 90px; }
@@ -123,7 +123,7 @@ footer { padding-block: 35px; margin-top: 10px; }
   .shop-tile { width: 110px; height: 125px; }
   .commerce-art { gap: 16px; }
   .commerce-node { padding: 10px; }
-  .about-card, .stack-card, .ml-card { padding: 27px; }
+  .about-card, .stats-card, .ml-card { padding: 27px; }
   .ml-card { margin-top: 15px; }
   .contact-card { padding: 40px; }
 }
@@ -215,7 +215,7 @@ footer { padding-block: 35px; margin-top: 10px; }
   .shop-tile { width: 112px; height: 125px; }
   .commerce-node { padding: 10px; }
   .commerce-caption { font-size: .5625rem; }
-  .about-card, .stack-card, .ml-card { padding: 26px; }
+  .about-card, .stats-card, .ml-card { padding: 26px; }
   .middle-stack { margin-top: 0; }
   .about-card h3 { font-size: 1.5rem; }
   .contact-card { padding: 31px 25px 40px; }
@@ -422,4 +422,24 @@ body::after {
 }
 @media (prefers-reduced-motion: reduce) {
   .button.secondary:hover { transform: none; }
+}
+
+/* Sobre mí: datos rápidos, trayectoria en cifras y lado creativo */
+.about-facts { list-style: none; display: flex; flex-wrap: wrap; gap: 7px; margin: 18px 0 0; padding: 0; }
+.about-facts li { padding: 6px 10px; border: 1px solid #303030; border-radius: 6px; background: var(--surface); font-size: .6875rem; color: #d4d4d4; }
+.about-facts li:first-child { border-color: #46522f; color: var(--lime); }
+.stats-card { flex: 1; display: flex; flex-direction: column; }
+.stats-card h3 { font-size: 1.75rem; margin-top: 21px; }
+.stats-grid { flex: 1; display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 1fr; gap: 10px; margin: 22px 0 0; }
+.stats-grid > div { display: flex; flex-direction: column; justify-content: space-between; }
+.stats-grid > div { padding: 14px 14px 13px; border: 1px solid #2b2b2b; border-radius: 12px; background: #1c1c1c; }
+.stats-grid dt { font-size: 2.1rem; font-weight: 600; letter-spacing: -.05em; line-height: 1; color: var(--lime); }
+.stats-grid dd { margin: 8px 0 0; font-size: .8125rem; font-weight: 550; line-height: 1.35; color: var(--text); }
+.stats-grid dd span { display: block; margin-top: 4px; font-size: .6875rem; font-weight: 400; color: var(--muted); }
+.design-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.design-tags span { padding: 5px 9px; border: 1px solid #383838; border-radius: 6px; font-size: .625rem; color: #cfcfcf; }
+@media (max-width: 540px) {
+
+  .stats-grid dt { font-size: 1.8rem; }
+  .stats-grid dd { font-size: .75rem; }
 }
