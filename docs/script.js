@@ -157,7 +157,7 @@ document.querySelectorAll('[data-project]').forEach(button => {
       figure.append(media, caption);
       return figure;
     }));
-    dialog.querySelector('a.button').href = `mailto:carloscadiz2805@gmail.com?subject=${encodeURIComponent('Conversemos sobre ' + project.title.slice(0, -1))}`;
+    dialog.querySelector('#dialog-contact').href = `https://wa.me/56975771214?text=${encodeURIComponent(`Hola Carlos, vi tu proyecto ${project.title.replace(/\.$/, '')} en tu portafolio y me gustaría conversar sobre él.`)}`;
     document.body.classList.add('dialog-open');
     dialog.showModal();
     const video = gallery.querySelector('video');
