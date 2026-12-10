@@ -593,3 +593,8 @@ footer { gap: 12px; }
   .contact-actions .copy-email, .contact-actions .social-links { justify-content: center; }
   .contact-actions .copy-status { left: 0; right: 0; }
 }
+@media (max-width: 760px) {
+  .contact-card { align-items: center; text-align: center; }
+  .contact-card > div:first-child { width: 100%; }
+  .contact-card > div:first-child > * { margin-left: auto; margin-right: auto; }
+}
