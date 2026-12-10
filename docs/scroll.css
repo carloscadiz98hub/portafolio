@@ -21,7 +21,7 @@
   }
   [data-reveal="left"] { --reveal-x: -72px; }
   [data-reveal="right"] { --reveal-x: 72px; }
-  .about-card, .stats-card { --reveal-x: -45px; }
+  .about-card, .design-card { --reveal-x: -45px; }
   .ml-card, .frontend-card { --reveal-x: 45px; }
   .section-heading.is-prepared { transform: translate(var(--reveal-x, 0px), 0); }
   .reveal.is-visible,
@@ -37,11 +37,11 @@
   }
   .discipline-track { transform: translateX(var(--band-offset, 0px)); }
   .aula.is-prepared:not(.is-visible) .arch-node,
-  .stats-card.is-prepared:not(.is-visible) .stats-grid > div {
+  .design-card.is-prepared:not(.is-visible) .design-tools li {
     opacity: 0;
   }
   .aula.is-visible .arch-node,
-  .stats-card.is-visible .stats-grid > div {
+  .design-card.is-visible .design-tools li {
     animation: detail-enter .55s cubic-bezier(.2, .7, .2, 1) both;
     animation-delay: calc(.18s + var(--reveal-delay, 0ms) + var(--item-order, 0) * 65ms);
   }
@@ -68,7 +68,7 @@
 
 @media (max-width: 760px) {
   .reveal { --reveal-delay: 0ms !important; }
-  [data-reveal="left"], .about-card, .stats-card { --reveal-x: -24px; }
+  [data-reveal="left"], .about-card, .design-card { --reveal-x: -24px; }
   [data-reveal="right"], .ml-card, .frontend-card { --reveal-x: 24px; }
 }
 @media (prefers-reduced-motion: reduce) {

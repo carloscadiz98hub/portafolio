@@ -68,7 +68,7 @@ h1 { font-size: clamp(4rem, 6.7vw, 6rem); line-height: .99; letter-spacing: -.06
 .commerce-node svg { width: 23px; height: 23px; }
 .commerce-caption { bottom: 0; font-size: .625rem; }
 .about-grid { gap: 20px; }
-.about-card, .stats-card, .ml-card { padding: 30px; }
+.about-card, .design-card, .ml-card { padding: 30px; }
 .about-card { align-self: start; }
 .middle-stack { margin-top: 48px; }
 .ml-card { margin-top: 90px; }
@@ -123,7 +123,7 @@ footer { padding-block: 35px; margin-top: 10px; }
   .shop-tile { width: 110px; height: 125px; }
   .commerce-art { gap: 16px; }
   .commerce-node { padding: 10px; }
-  .about-card, .stats-card, .ml-card { padding: 27px; }
+  .about-card, .design-card, .ml-card { padding: 27px; }
   .ml-card { margin-top: 15px; }
   .contact-card { padding: 40px; }
 }
@@ -215,7 +215,7 @@ footer { padding-block: 35px; margin-top: 10px; }
   .shop-tile { width: 112px; height: 125px; }
   .commerce-node { padding: 10px; }
   .commerce-caption { font-size: .5625rem; }
-  .about-card, .stats-card, .ml-card { padding: 26px; }
+  .about-card, .design-card, .ml-card { padding: 26px; }
   .middle-stack { margin-top: 0; }
   .about-card h3 { font-size: 1.5rem; }
   .contact-card { padding: 31px 25px 40px; }
@@ -424,22 +424,35 @@ body::after {
   .button.secondary:hover { transform: none; }
 }
 
-/* Sobre mí: datos rápidos, trayectoria en cifras y lado creativo */
+/* Sobre mí: datos rápidos */
 .about-facts { list-style: none; display: flex; flex-wrap: wrap; gap: 7px; margin: 18px 0 0; padding: 0; }
 .about-facts li { padding: 6px 10px; border: 1px solid #303030; border-radius: 6px; background: var(--surface); font-size: .6875rem; color: #d4d4d4; }
 .about-facts li:first-child { border-color: #46522f; color: var(--lime); }
-.stats-card { flex: 1; display: flex; flex-direction: column; }
-.stats-card h3 { font-size: 1.75rem; margin-top: 21px; }
-.stats-grid { flex: 1; display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 1fr; gap: 10px; margin: 22px 0 0; }
-.stats-grid > div { display: flex; flex-direction: column; justify-content: space-between; }
-.stats-grid > div { padding: 14px 14px 13px; border: 1px solid #2b2b2b; border-radius: 12px; background: #1c1c1c; }
-.stats-grid dt { font-size: 2.1rem; font-weight: 600; letter-spacing: -.05em; line-height: 1; color: var(--lime); }
-.stats-grid dd { margin: 8px 0 0; font-size: .8125rem; font-weight: 550; line-height: 1.35; color: var(--text); }
-.stats-grid dd span { display: block; margin-top: 4px; font-size: .6875rem; font-weight: 400; color: var(--muted); }
-.design-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
-.design-tags span { padding: 5px 9px; border: 1px solid #383838; border-radius: 6px; font-size: .625rem; color: #cfcfcf; }
-@media (max-width: 540px) {
 
-  .stats-grid dt { font-size: 1.8rem; }
-  .stats-grid dd { font-size: .75rem; }
+/* Diseño y edición: tarjeta con logos de Adobe */
+.design-card { flex: 1; display: flex; flex-direction: column; }
+.design-card h3 { font-size: 1.6rem; line-height: 1.2; }
+.design-card > p { margin-top: 12px; font-size: .875rem; line-height: 1.7; }
+.design-tools { list-style: none; display: grid; gap: 8px; margin: 22px 0 0; padding: 0; }
+.design-art { position: relative; flex: 1; display: flex; justify-content: center; align-items: center; min-height: 140px; margin: 10px 0 14px; }
+.design-art::before { content: ''; position: absolute; width: 230px; height: 140px; border-radius: 50%; background: radial-gradient(closest-side, #a3e63514, transparent); }
+.design-art { gap: 2px; }
+.design-art img { position: relative; width: 64px; height: 64px; border-radius: 14px; box-shadow: 0 14px 28px #0008, 0 0 0 1px #ffffff14; transition: transform .45s cubic-bezier(.2,.7,.2,1); }
+.design-art img:nth-child(1) { transform: translate(-6px, 8px) rotate(-12deg); }
+.design-art img:nth-child(2) { z-index: 1; transform: translateY(-8px) scale(1.12); }
+.design-art img:nth-child(3) { transform: translate(6px, 8px) rotate(12deg); }
+.design-card:hover .design-art img:nth-child(1) { transform: translate(-14px, 4px) rotate(-16deg); }
+.design-card:hover .design-art img:nth-child(3) { transform: translate(14px, 4px) rotate(16deg); }
+.design-tools li { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border: 1px solid #2b2b2b; border-radius: 12px; background: #1c1c1c; transition: border-color .2s, transform .2s; }
+.design-tools li:hover { border-color: #46522f; transform: translateX(3px); }
+.design-tools img { width: 30px; height: 30px; flex-shrink: 0; border-radius: 7px; }
+.design-tools strong { display: block; font-size: .9375rem; font-weight: 600; color: var(--text); }
+.design-tools span { font-size: .75rem; color: var(--muted); line-height: 1.4; }
+@media (max-width: 540px) {
+  .design-art { min-height: 120px; }
+  .design-art img { width: 54px; height: 54px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .design-tools li:hover { transform: none; }
+  .design-art img { transition: none; }
 }

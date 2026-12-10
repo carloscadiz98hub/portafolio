@@ -209,7 +209,7 @@ document.querySelectorAll('.hero-grid, .tools-grid, .project-grid, .about-grid, 
     element.style.setProperty('--reveal-delay', `${index * 85}ms`);
   });
 });
-document.querySelectorAll('.architecture-flow, .stats-grid').forEach(group => {
+document.querySelectorAll('.architecture-flow, .design-tools').forEach(group => {
   [...group.children].forEach((element, index) => element.style.setProperty('--item-order', index));
 });
 
