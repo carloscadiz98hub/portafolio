@@ -16,11 +16,18 @@ const projects = {
     ]
   },
   caserit: {
-    label: 'PLATAFORMA WEB Y MÓVIL',
+    label: 'PLATAFORMA WEB Y MÓVIL · PROYECTO EN EQUIPO',
     title: 'CaseritApp.',
-    description: 'Plataforma web y móvil orientada a conectar comercios locales con clientes.',
-    listTitle: 'Plataformas e integraciones',
-    features: ['Interfaz web con React.', 'Aplicación móvil con React Native y Expo.', 'Integraciones con Cloudinary, WhatsApp y Mercado Pago.'],
+    description: 'Plataforma web y móvil desarrollada en equipo para que los comercios locales tengan su propia tienda digital, y para que sus clientes puedan encontrarlos, revisar sus productos y comprarles de forma simple.',
+    listTitle: 'Qué contempla',
+    features: [
+      'App móvil para clientes: explorar comercios por categoría o en un mapa, ver tiendas verificadas y revisar promociones y catálogo de cada tienda.',
+      'Sitio web público con portada y exploración de comercios por categoría.',
+      'Panel para comercios: edición de los datos de la tienda y administración del catálogo de productos.',
+      'Pagos en línea con Mercado Pago y contacto directo con cada tienda por WhatsApp.',
+      'Cuentas con inicio de sesión para clientes y comercios, e imágenes de tiendas y productos almacenadas en Cloudinary.',
+      'Una misma API en Node.js y Express, con PostgreSQL y Prisma, que da servicio a la web y a la app móvil.'
+    ],
     technologies: ['React', 'React Native', 'Expo', 'Node.js', 'Express', 'PostgreSQL', 'Prisma'],
     gallery: [
       {src: 'img/caseritapp/portada.webp', caption: 'App móvil · inicio de sesión y vista de tienda con promociones y catálogo', alt: 'Logo de CaseritApp junto a dos pantallas de la app móvil', wide: true},
@@ -61,10 +68,8 @@ const projects = {
     listTitle: 'Los tres modelos',
     features: [
       'Regresión · tarifas de taxi: regresión lineal con imputación de nulos y One-Hot Encoding. Explica el 83,6 % de la variación del precio (R² 0.836) con un error medio de $10.',
-      'Clasificación · riesgo crediticio: árbol de decisión y Random Forest ajustados con GridSearchCV y validación cruzada. Detectamos y eliminamos una variable que filtraba la respuesta (data leakage).',
-      'El árbol de decisión, elegido por recall, identifica al 77 % de los clientes riesgosos en datos de prueba; lo propusimos como filtro previo a la revisión de un analista.',
-      'Segmentación · clima del Biobío: K-Means sobre 8.784 registros horarios de temperatura y humedad, con k = 5 elegido por el método del codo (Kneed) y el coeficiente de silueta.',
-      'Segunda segmentación con datos diarios de 2024 obtenidos desde una API (precipitación, evapotranspiración y radiación solar) para identificar días de riego y estrés hídrico.'
+      'Clasificación · riesgo crediticio: árbol de decisión y Random Forest ajustados con GridSearchCV y validación cruzada. Detectamos y eliminamos una variable que filtraba la respuesta (data leakage). El árbol de decisión, elegido por recall, identifica al 77 % de los clientes riesgosos en datos de prueba; lo propusimos como filtro previo a la revisión de un analista.',
+      'Segmentación · clima del Biobío: K-Means sobre 8.784 registros horarios de temperatura y humedad, con k = 5 elegido por el método del codo (Kneed) y el coeficiente de silueta. Una segunda segmentación, con datos diarios de 2024 obtenidos desde una API (precipitación, evapotranspiración y radiación solar), permite identificar días de riego y estrés hídrico.'
     ],
     technologies: ['Python', 'Scikit-learn', 'Pandas', 'NumPy', 'Matplotlib', 'Seaborn', 'Plotly', 'Kneed', 'Jupyter'],
     gallery: [
