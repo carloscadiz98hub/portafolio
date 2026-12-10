@@ -409,3 +409,17 @@ body::after {
   -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 30%, #000 0%, #0008 55%, transparent 100%);
   mask-image: radial-gradient(ellipse 75% 65% at 50% 30%, #000 0%, #0008 55%, transparent 100%);
 }
+
+/* Botones del CV en el inicio */
+.hero-actions { flex-wrap: wrap; gap: 14px 22px; }
+.cv-actions { display: inline-flex; gap: 6px; }
+.button.secondary { border: 1px solid #3a3a3a; background: #141414; color: var(--text); transition: border-color .2s, background .2s, color .2s, transform .2s; }
+.button.secondary:hover { border-color: var(--lime); background: #1a2012; color: var(--lime); transform: translateY(-2px); }
+.button.cv-download { width: 46px; padding: 0; }
+@media (max-width: 540px) {
+  .cv-actions .button.secondary:first-child { padding-inline: 16px; }
+  .button.cv-download { width: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .button.secondary:hover { transform: none; }
+}
