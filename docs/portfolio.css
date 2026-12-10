@@ -509,3 +509,15 @@ footer { gap: 12px; }
 .is-typing .type-char.is-typed { visibility: visible; }
 .type-cursor { display: inline-block; width: .5em; height: .09em; margin: 0 -.56em 0 .06em; background: var(--lime); border-radius: 2px; vertical-align: baseline; animation: prompt-blink 1.1s steps(1) infinite; transition: opacity .4s; }
 .type-cursor.is-done { opacity: 0; animation: none; }
+
+/* Inicio: título profesional bajo la foto */
+.focus-credential { position: relative; z-index: 2; align-self: center; display: inline-flex; align-items: center; gap: 9px; margin: 2px 0 6px; padding: 8px 14px; border: 1px solid #46522f; border-radius: 999px; background: linear-gradient(110deg, #1f2717, #1a1a1a 80%); font-size: .8125rem; font-weight: 550; letter-spacing: -.01em; color: var(--text); white-space: nowrap; }
+.focus-credential svg { width: 16px; height: 16px; color: var(--lime); }
+@media (max-width: 760px) {
+  .focus-card .code-art { grid-row: 1 / 5; }
+  .focus-credential { grid-column: 1; justify-self: start; align-self: start; margin: 10px 0 0; }
+}
+@media (max-width: 540px) {
+  .focus-credential { font-size: .6875rem; padding: 6px 10px; gap: 6px; white-space: normal; }
+  .focus-credential svg { width: 13px; height: 13px; }
+}
