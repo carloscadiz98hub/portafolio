@@ -709,3 +709,6 @@ body::before, body::after { transform: translateZ(0); will-change: transform; }
   .ml-card > .eyebrow, .card-heading > .eyebrow, .contact-card .eyebrow { font-size: .625rem; }
 }
 @media (max-width: 540px) { .focus-card .eyebrow { font-size: .5625rem; } }
+
+/* Becas: segunda línea bajo la universidad */
+.education.award { margin-top: 12px; padding-top: 0; border-top: 0; }
