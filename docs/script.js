@@ -28,6 +28,52 @@ const projects = {
       {src: 'img/caseritapp/panel-vendedor.webp', caption: 'Panel del comercio · datos de la tienda y catálogo de productos', alt: 'Panel web del vendedor con la ficha de la tienda y el listado de productos'},
       {src: 'img/caseritapp/web-publica.webp', caption: 'Sitio web · portada y exploración de comercios por categoría', alt: 'Portada del sitio web de CaseritApp y página para explorar comercios'}
     ]
+  },
+  vision: {
+    label: 'VISIÓN POR COMPUTADORA · PROYECTO EN EQUIPO',
+    title: 'Detección de perfumes.',
+    description: 'Modelo de detección de objetos que reconoce 10 perfumes en una imagen. Construimos nuestro propio dataset con fotos reales tomadas desde distintos ángulos y con distinta iluminación, lo anotamos en Roboflow y entrenamos un modelo YOLO26.',
+    listTitle: 'Qué hicimos',
+    features: [
+      'Dataset propio: 984 imágenes de entrenamiento y 1.124 objetos anotados en Roboflow.',
+      'Entrenamiento de YOLO26n en Google Colab con GPU, hasta 80 épocas con detención temprana.',
+      'mAP@0.5 de 0.976 en validación; Dior Sauvage, Lancôme y Ralph Lauren llegan casi a 1.0.',
+      'El modelo nunca confunde un perfume con otro: sus errores son solo contra el fondo.',
+      'Mejora dirigida a la clase más difícil (Azzaro, de frasco oscuro): 513 imágenes nuevas con Albumentations, transformando también las cajas.',
+      'Prueba con fotos propias en condiciones difíciles: poca luz, desenfoque, oclusión con la mano y fondos complejos.'
+    ],
+    technologies: ['Python', 'YOLO26 · Ultralytics', 'OpenCV', 'Roboflow', 'Albumentations', 'PyTorch', 'Google Colab'],
+    repo: 'https://github.com/cristianfernandezr/ProyectoVisionPorComputadora',
+    twoColumn: true,
+    gallery: [
+      {src: 'img/vision/deteccion-invictus.webp', caption: 'Set de prueba · Invictus Victory Elixir con 98 % de confianza', alt: 'Detección del perfume Invictus Victory Elixir junto a su caja'},
+      {src: 'img/vision/prueba-stronger-desenfocada.webp', caption: 'Foto propia desenfocada · Armani Stronger With You con 97 %', alt: 'Detección del perfume Armani Stronger With You en una foto desenfocada'},
+      {src: 'img/vision/prueba-invictus-mano.webp', caption: 'Foto propia con el frasco en la mano · Invictus con 97 %', alt: 'Detección del perfume Invictus sostenido en la mano'},
+      {src: 'img/vision/prueba-azzaro.webp', caption: 'Azzaro, la clase más difícil · detectado, pero con solo 37 %', alt: 'Detección del perfume Azzaro The Most Wanted con baja confianza'},
+      {src: 'img/vision/curva-precision-recall.webp', caption: 'Curva Precision-Recall por clase · mAP@0.5 global de 0.976', alt: 'Curva Precision-Recall del modelo para las 10 clases', wide: true},
+      {src: 'img/vision/matriz-confusion.webp', caption: 'Matriz de confusión normalizada · los errores son contra el fondo, nunca entre perfumes', alt: 'Matriz de confusión normalizada de las 10 clases de perfumes', wide: true, narrow: true}
+    ]
+  },
+  ml: {
+    label: 'MACHINE LEARNING · PROYECTOS EN EQUIPO',
+    title: 'Modelos predictivos.',
+    description: 'Tres modelos desarrollados en la asignatura de Inteligencia Artificial de la Universidad del Bío-Bío. Cada uno incluye análisis exploratorio, preparación de datos con pipelines de Scikit-learn y una interpretación de los resultados pensada para el negocio.',
+    listTitle: 'Los tres modelos',
+    features: [
+      'Regresión · tarifas de taxi: regresión lineal con imputación de nulos y One-Hot Encoding. Explica el 83,6 % de la variación del precio (R² 0.836) con un error medio de $10.',
+      'Clasificación · riesgo crediticio: árbol de decisión y Random Forest ajustados con GridSearchCV y validación cruzada. Detectamos y eliminamos una variable que filtraba la respuesta (data leakage).',
+      'El árbol de decisión, elegido por recall, identifica al 77 % de los clientes riesgosos en datos de prueba; lo propusimos como filtro previo a la revisión de un analista.',
+      'Segmentación · clima del Biobío: K-Means sobre 8.784 registros horarios de temperatura y humedad, con k = 5 elegido por el método del codo (Kneed) y el coeficiente de silueta.',
+      'Segunda segmentación con datos diarios de 2024 obtenidos desde una API (precipitación, evapotranspiración y radiación solar) para identificar días de riego y estrés hídrico.'
+    ],
+    technologies: ['Python', 'Scikit-learn', 'Pandas', 'NumPy', 'Matplotlib', 'Seaborn', 'Plotly', 'Kneed', 'Jupyter'],
+    gallery: [
+      {src: 'img/ml/clusters-clima.webp', caption: 'Segmentación del clima · 5 grupos de temperatura y humedad con sus centroides', alt: 'Gráfico de dispersión con cinco clusters de clima y sus centroides', wide: true},
+      {src: 'img/ml/codo-inercia.webp', caption: 'Método del codo · la inercia deja de bajar con fuerza desde k = 5', alt: 'Curva de inercia según el número de clusters', wide: true},
+      {src: 'img/ml/correlacion-tarifas.webp', caption: 'Tarifas de taxi · correlación de cada variable con el precio del viaje', alt: 'Gráfico de barras con la correlación de cada variable con el precio', wide: true},
+      {src: 'img/ml/comparacion-modelos.webp', caption: 'Tarifas de taxi · modelo con todas las variables frente al modelo con variables seleccionadas', alt: 'Comparación de R² y MSLE entre los dos modelos de regresión', wide: true},
+      {src: 'img/ml/matriz-arbol-decision.webp', caption: 'Riesgo crediticio · matriz de confusión del árbol de decisión en datos de prueba', alt: 'Matriz de confusión del árbol de decisión', wide: true, narrow: true}
+    ]
   }
 };
 
@@ -56,10 +102,16 @@ document.querySelectorAll('[data-project]').forEach(button => {
     const gallery = document.querySelector('#dialog-gallery');
     const shots = project.gallery || [];
     gallery.hidden = !shots.length;
+    gallery.classList.toggle('two-column', Boolean(project.twoColumn));
+    const repo = document.querySelector('#dialog-repo');
+    repo.hidden = !project.repo;
+    if (project.repo) repo.href = project.repo;
+    else repo.removeAttribute('href');
     document.querySelector('#dialog-note').hidden = shots.length > 0;
     gallery.replaceChildren(...shots.map(shot => {
       const figure = document.createElement('figure');
-      if (shot.wide) figure.className = 'wide';
+      if (shot.wide) figure.classList.add('wide');
+      if (shot.narrow) figure.classList.add('narrow');
       let media;
       if (shot.video) {
         media = document.createElement('video');

@@ -290,3 +290,30 @@ dialog:has(.dialog-gallery:not([hidden])) { width: min(780px, calc(100% - 32px))
 
 /* Separar el botón de contacto de las tecnologías en el detalle del proyecto */
 .dialog-inner > .button { margin-top: 64px; }
+
+/* IA y visión por computadora: misma tarjeta que los proyectos web */
+.project.vision { align-self: flex-start; }
+.project.ml-models { align-self: flex-end; grid-template-columns: 1.1fr 1fr; }
+.ml-models .project-copy { grid-column: 2; grid-row: 1; }
+.ml-art { grid-column: 1; grid-row: 1; border-left: 0; border-right: 1px solid #303629; background: radial-gradient(ellipse at 50% 55%, #293021, #191d16 72%); }
+.vision-art { background: radial-gradient(ellipse at 50% 40%, #2b3420, #1b2017 72%); }
+.vision-art .showcase { width: min(100%, 330px); margin-inline: auto; }
+.vision-art .showcase, .ml-art .showcase { margin-top: 0; }
+@media (max-width: 760px) {
+  .project.ml-models { width: 100%; grid-template-columns: 1fr; }
+  .ml-models .project-copy, .ml-art { grid-column: 1; grid-row: auto; }
+  .ml-art { border: 0; border-top: 1px solid #303629; }
+  .vision-art .showcase { width: min(100%, 300px); }
+}
+
+/* Enlace al repositorio y galería en dos columnas dentro del detalle */
+.dialog-repo { display: flex; width: fit-content; align-items: center; gap: 9px; margin-top: 24px; padding: 6px 0; font-size: .8125rem; color: var(--lime); border-bottom: 1px solid #4b5a33; transition: border-color .2s; }
+.dialog-repo:hover { border-color: var(--lime); }
+.dialog-repo svg { width: 14px; height: 14px; }
+.dialog-repo[hidden] { display: none; }
+.dialog-gallery.two-column { grid-template-columns: 1fr 1fr; }
+.dialog-gallery.two-column figure:not(.wide) img { aspect-ratio: 3 / 4; object-fit: contain; }
+.dialog-gallery figure.narrow img { max-width: 440px; margin-inline: auto; }
+@media (max-width: 540px) {
+  .dialog-gallery.two-column { grid-template-columns: 1fr; }
+}
