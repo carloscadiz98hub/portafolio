@@ -754,3 +754,16 @@ body::before, body::after { transform: translateZ(0); will-change: transform; }
 @media (max-width: 540px) { .discipline-track { padding-right: 23px; } }
 @keyframes discipline-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) { .discipline-track { animation: none !important; } }
+
+/* Sobre mí en celular: menos texto */
+.m-only { display: none; }
+@media (max-width: 540px) {
+  #sobre-mi .d-only { display: none !important; }
+  #sobre-mi .m-only { display: block; }
+  .about-card > p.m-only { margin-top: 22px; }
+  .about-facts { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 14px; }
+  .about-facts .fact { display: flex; align-items: center; gap: 7px; padding: 0; border: 0; background: none; }
+  .about-facts dt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .about-facts svg { width: 15px; height: 15px; }
+  .about-facts dd { margin: 0; font-size: .8125rem; }
+}
