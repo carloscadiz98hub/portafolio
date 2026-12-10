@@ -697,3 +697,15 @@ footer { gap: 12px; }
 /* Fluidez al hacer scroll: sin desenfoque en vivo bajo el menú y capas fijas del fondo en GPU */
 .header { backdrop-filter: none; -webkit-backdrop-filter: none; background: #0b0b0bf5; }
 body::before, body::after { transform: translateZ(0); will-change: transform; }
+
+/* Legibilidad: gris más claro y etiquetas de texto de al menos 10px */
+:root { --muted: #b4b4b4; }
+.c-com { color: #8a937a; }
+.stack-group > .mono, .contact-card .eyebrow, .about-facts dt, .project-bottom > .mono,
+.showcase-caption, .scroll-cue, .education > span > span { font-size: .625rem; }
+.interest-label { font-size: .625rem !important; }
+@media (max-width: 760px) {
+  .eyebrow, .section-heading .eyebrow, .hero-card .eyebrow, .about-card > .eyebrow,
+  .ml-card > .eyebrow, .card-heading > .eyebrow, .contact-card .eyebrow { font-size: .625rem; }
+}
+@media (max-width: 540px) { .focus-card .eyebrow { font-size: .5625rem; } }
