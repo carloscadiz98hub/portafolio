@@ -511,7 +511,31 @@ scheduleScroll();
     input.focus();
   };
 
-  document.querySelectorAll('.terminal-open').forEach(button => button.addEventListener('click', open));
+  document.querySelectorAll('.terminal-open').forEach(button => button.addEventListener('click', () => {
+    open();
+    const preset = button.querySelector('.ht-cmd');
+    if (preset) run(preset.dataset.full || preset.textContent);
+  }));
+
+  // Vista previa en el inicio: escribe y borra comandos de ejemplo.
+  const preview = document.querySelector('.hero-terminal .ht-cmd');
+  if (preview && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const samples = ['ayuda', 'proyectos', 'stack', 'sudo contratar'];
+    let sample = 0, length = samples[0].length, deleting = true;
+    const step = () => {
+      if (deleting) {
+        length--;
+        if (length <= 0) { deleting = false; sample = (sample + 1) % samples.length; }
+      } else {
+        length++;
+        if (length >= samples[sample].length) { deleting = true; preview.textContent = samples[sample]; return setTimeout(step, 2200); }
+      }
+      preview.dataset.full = samples[sample];
+      preview.textContent = samples[sample].slice(0, Math.max(0, length));
+      setTimeout(step, deleting ? 45 : 85);
+    };
+    setTimeout(step, 2600);
+  }
   term.querySelector('.terminal-close').addEventListener('click', () => term.close());
   term.addEventListener('click', event => { if (event.target === term) term.close(); });
   body.addEventListener('click', event => { if (!event.target.closest('a, button')) input.focus(); });
